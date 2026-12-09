@@ -36,7 +36,9 @@ export function useLiveKey(path: string) {
 type Ctx = { outletId: string }
 const loaders: Record<string, (c: Ctx) => Promise<void>> = {
   async menu({ outletId }) {
-    const [m, eng] = await Promise.all([api.get(`/api/menu?outlet_id=${outletId}`), api.get('/api/insights/menu-engineering?days=30')])
+    const [m, eng, rec] = await Promise.all([api.get(`/api/menu?outlet_id=${outletId}`), api.get('/api/insights/menu-engineering?days=30').catch(() => ({ rows: [] })), api.get('/api/recipes').catch(() => ({ data: [] }))])
+    for (const k of Object.keys(M.recipes)) delete M.recipes[k]
+    for (const l of rec.data) (M.recipes[l.item_id] ??= []).push({ ing: l.ingredient, qty: l.qty, unit: l.unit })
     const sold = new Map<string, number>(eng.rows.map((r: any) => [r.id, r.sold]))
     const cat = new Map<string, string>(m.categories.map((c: any) => [c.id, c.name]))
     fill(M.categories, m.categories.map((c: any) => c.name))
@@ -68,13 +70,13 @@ const loaders: Record<string, (c: Ctx) => Promise<void>> = {
     bump('tickets')
   },
   async online({ outletId }) {
-    const [o, d] = await Promise.all([api.get(`/api/orders?outlet_id=${outletId}&type=delivery&limit=60`), api.get('/api/deliveries?active=1')])
+    const [o, d] = await Promise.all([api.get(`/api/orders?outlet_id=${outletId}&type=delivery&limit=60`), api.get('/api/deliveries?active=1').catch(() => ({ data: [] }))])
     const riders = new Map<string, string>(d.data.map((x: any) => [x.order_id, x.rider_name]))
     fill(M.onlineOrders, o.data.map((x: any): M.OnlineOrder => ({ id: `#${x.number}`, channel: CHANNEL[x.channel] ?? 'Own App', customer: x.customer_name ?? 'Guest', items: x.item_count, amount: rs(x.total_paise), status: ONLINE_STATUS[x.status] ?? 'new', placed: clock(x.created_at), eta: 25, rider: riders.get(x.id), payment: x.paid_paise >= x.total_paise ? 'Prepaid' : 'COD', area: '', distance: 0, _id: x.id } as any)))
     bump('online')
   },
   async stock({ outletId }) {
-    const [s, v] = await Promise.all([api.get(`/api/stock?outlet_id=${outletId}`), api.get('/api/vendors')])
+    const [s, v] = await Promise.all([api.get(`/api/stock?outlet_id=${outletId}`), api.get('/api/vendors').catch(() => ({ data: [] }))])
     const vc = new Map<string, any>(v.data.map((x: any) => [x.name, x]))
     fill(M.ingredients, s.data.map((x: any): M.Ingredient => ({ id: x.id, name: x.name, cat: vc.get(x.vendor)?.category ?? 'General', unit: x.unit, stock: x.qty, par: x.par, reorder: Math.round(x.par * 0.5), cost: rs(x.cost_paise), supplier: x.vendor ?? '', expiryDays: 0, usage: x.per_day ?? 0, location: 'Main store' })))
     fill(M.suppliers, v.data.map((x: any): M.Supplier => ({ id: x.id, name: x.name, cat: x.category ?? '', rating: x.rating ?? 4, onTime: 90, outstanding: 0, lastPO: '', leadDays: x.lead_days, phone: x.phone ?? '' })))

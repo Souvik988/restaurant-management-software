@@ -5,11 +5,11 @@ const matrix: Record<Role, string[]> = {
   owner: ['*'],
   admin: ['*'],
   manager: ['orders:*', 'kitchen:*', 'menu:*', 'inventory:*', 'customers:*', 'growth:*', 'delivery:*', 'floor:*', 'finance:read', 'staff:read', 'reports:read', 'insights:read', 'online:*', 'outlets:read', 'theme:*'],
-  cashier: ['orders:*', 'customers:*', 'menu:read', 'floor:*', 'kitchen:read', 'finance:read', 'growth:read'],
-  captain: ['orders:read', 'orders:write', 'menu:read', 'customers:read', 'floor:*', 'kitchen:read'],
-  chef: ['kitchen:*', 'menu:read', 'inventory:read', 'inventory:write', 'orders:read'],
-  rider: ['delivery:*', 'orders:read'],
-  accountant: ['finance:*', 'reports:read', 'orders:read', 'insights:read', 'inventory:read', 'customers:read'],
+  cashier: ['outlets:read', 'orders:*', 'customers:*', 'menu:read', 'floor:*', 'kitchen:read', 'growth:read'],
+  captain: ['outlets:read', 'orders:read', 'orders:write', 'menu:read', 'customers:read', 'floor:*', 'kitchen:read'],
+  chef: ['outlets:read', 'kitchen:*', 'menu:read', 'inventory:read', 'inventory:write', 'orders:read'],
+  rider: ['outlets:read', 'delivery:*', 'orders:read'],
+  accountant: ['outlets:read', 'finance:*', 'reports:read', 'orders:read', 'insights:read', 'inventory:read', 'customers:read'],
 }
 
 export function can(role: Role | 'api', perm: string, scopes: string[] = []): boolean {

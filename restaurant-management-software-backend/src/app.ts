@@ -68,6 +68,7 @@ export async function buildApp(db: Db): Promise<FastifyInstance> {
     // Postgres constraint violations → friendly 4xx
     if (err.code === '23505') return reply.code(409).send({ error: 'duplicate', message: 'That already exists' })
     if (err.code === '23503') return reply.code(409).send({ error: 'in_use', message: 'This record is linked to other data' })
+    if (typeof err.code === 'string' && err.code.startsWith('22')) return reply.code(400).send({ error: 'invalid_value', message: 'A value is in the wrong format' })
     if (err.code === '23514' || err.code === '22P02' || err.code === '23502') return reply.code(400).send({ error: 'invalid_value', message: 'A value is missing or not allowed' })
     req.log.error(err)
     return reply.code(500).send({ error: 'internal_error', message: 'Something went wrong. Please try again.', requestId: req.id })

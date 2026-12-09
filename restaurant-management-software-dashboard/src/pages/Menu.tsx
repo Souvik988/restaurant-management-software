@@ -107,6 +107,7 @@ export function Recipes() {
   const withRecipe = seed.filter((m) => recipes[m.id])
   const [sel, setSel] = useState(withRecipe[0])
   const [yieldPct, setYield] = useState(92)
+  if (!sel) return <div className="card p-10 text-center text-sub">No recipes yet. Add ingredients to a dish to see its plate cost here.</div>
   const lines = (recipes[sel.id] ?? []).map((l) => {
     const ing = ingredients.find((i) => i.name === l.ing)
     const unitCost = l.unit === 'g' ? (ing?.cost ?? 0) : ing?.cost ?? 0

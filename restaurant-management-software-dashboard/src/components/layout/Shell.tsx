@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Bell, ChevronDown, ChevronsLeft, Command, Moon, Plus, Search, Sun, Wifi, CornerDownLeft, Check, LogOut, Zap, Sparkles, CircleHelp } from 'lucide-react'
 import Copilot from '@/components/Copilot'
+import ErrorBoundary from '@/components/ErrorBoundary'
 import { nav, flatNav } from '@/nav'
 import { alerts, outlets, brand } from '@/data/mock'
 import { cn } from '@/lib/utils'
@@ -55,7 +56,7 @@ export default function Shell() {
         <Topbar onSearch={() => setPalette(true)} onAsk={() => setAsk(true)} />
         <main className={cn('flex-1 min-h-0 overflow-y-auto', !immersive && 'px-6 lg:px-8 py-7')}>
           <div key={loc.pathname + '|' + liveKey} className={cn(!immersive && 'max-w-[1500px] mx-auto animate-rise', immersive && 'h-full')}>
-            <Outlet />
+            <ErrorBoundary resetKey={loc.pathname}><Outlet /></ErrorBoundary>
           </div>
         </main>
       </div>
@@ -146,6 +147,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
 }
 
 function Topbar({ onSearch, onAsk }: { onSearch: () => void; onAsk: () => void }) {
+  const session = useSession()
   const { dark, setDark, outlet, setOutlet } = useApp()
   const [menu, setMenu] = useState<'outlet' | 'bell' | 'me' | null>(null)
   const nav = useNavigate()
@@ -221,15 +223,15 @@ function Topbar({ onSearch, onAsk }: { onSearch: () => void; onAsk: () => void }
       </div>
 
       <div className="relative">
-        <button onClick={() => setMenu(menu === 'me' ? null : 'me')} className="flex items-center gap-2 pl-1 pr-1.5 h-10 rounded-xl hover:bg-sunken"><Avatar name="Owner Admin" size={30} /><ChevronDown size={14} className="text-faint hidden sm:block" /></button>
+        <button onClick={() => setMenu(menu === 'me' ? null : 'me')} className="flex items-center gap-2 pl-1 pr-1.5 h-10 rounded-xl hover:bg-sunken"><Avatar name={session.user?.name ?? "Owner Admin"} size={30} /><ChevronDown size={14} className="text-faint hidden sm:block" /></button>
         {menu === 'me' && (
           <Pop onClose={() => setMenu(null)} className="right-0 w-60">
-            <div className="px-3 py-2"><div className="font-semibold text-[13px]">Owner account</div><div className="text-[12px] text-faint">Super admin · all outlets</div></div>
+            <div className="px-3 py-2"><div className="font-semibold text-[13px]">{session.user?.name ?? "Owner account"}</div><div className="text-[12px] text-faint capitalize">{session.user ? `${session.user.role} · ${session.user.email}` : "Super admin · all outlets"}</div></div>
             <div className="border-t border-line my-1" />
             {[['Settings', '/settings'], ['Roles & access', '/staff/roles'], ['Audit log', '/audit']].map(([l, to]) => (
               <button key={to} onClick={() => { nav(to); setMenu(null) }} className="w-full text-left px-3 py-2 rounded-lg hover:bg-sunken text-[13px]">{l}</button>
             ))}
-            <button className="w-full text-left px-3 py-2 rounded-lg hover:bg-sunken text-[13px] text-chili-600 flex items-center gap-2"><LogOut size={14} />Sign out</button>
+            <button onClick={() => { setMenu(null); session.live ? session.logout() : window.location.reload() }} className="w-full text-left px-3 py-2 rounded-lg hover:bg-sunken text-[13px] text-chili-600 flex items-center gap-2"><LogOut size={14} />Sign out</button>
           </Pop>
         )}
       </div>

@@ -6,6 +6,8 @@ import { C, Tip, axisProps, gridProps } from '@/components/charts'
 import { onlineOrders, menu, type OnlineOrder } from '@/data/mock'
 import { refunds as seedRefunds, riders, zones, funnel, tiffinPlans, type Refund, type Zone } from '@/data/more'
 import { PlatformMark } from '@/pages/Online'
+import { act, live, orderStatus, reload } from '@/lib/actions'
+import { useSession } from '@/lib/session'
 import { cn, compact, rupee } from '@/lib/utils'
 
 /* ═════════════ Online orders hub ═════════════ */
@@ -16,6 +18,8 @@ const LANES: { k: OnlineOrder['status'][]; label: string; fill: string }[] = [
   { k: ['picked'], label: 'Out for delivery', fill: 'bg-leaf-300' },
 ]
 export function OnlineHub() {
+  const { outletId } = useSession()
+  const sync = (id: string, to: string) => { const real = (list.find((o) => o.id === id) as any)?._id; if (live() && real) act(() => orderStatus(real, to), () => reload(outletId!, 'online')) }
   const [list, setList] = useState(onlineOrders)
   const [plat, setPlat] = useState('All')
   const [busy, setBusy] = useState(false)
@@ -25,8 +29,9 @@ export function OnlineHub() {
   useEffect(() => { const t = setInterval(() => setTick((x) => x + 1), 1000); return () => clearInterval(t) }, [])
   const plats = ['All', 'Own App', 'Website', 'Swiggy', 'Zomato', 'ONDC', 'Magicpin']
   const shown = list.filter((o) => plat === 'All' || o.channel === plat)
-  const adv = (id: string) => setList((l) => l.map((o) => { if (o.id !== id) return o; const nx: Record<string, OnlineOrder['status']> = { new: 'accepted', accepted: 'preparing', preparing: 'ready', ready: 'picked', picked: 'delivered' }; return { ...o, status: nx[o.status] ?? o.status } }))
-  const reject = (id: string) => { setList((l) => l.map((o) => (o.id === id ? { ...o, status: 'cancelled' } : o))); toast('Order rejected · guest refunded', 'hot') }
+  const adv = (id: string) => { const cur = list.find((o) => o.id === id)?.status; const nxt: Record<string, string> = { new: 'accepted', accepted: 'preparing', preparing: 'ready', ready: 'out_for_delivery', picked: 'completed' }; if (cur && nxt[cur]) sync(id, nxt[cur]); adv2(id) }
+  const adv2 = (id: string) => setList((l) => l.map((o) => { if (o.id !== id) return o; const nx: Record<string, OnlineOrder['status']> = { new: 'accepted', accepted: 'preparing', preparing: 'ready', ready: 'picked', picked: 'delivered' }; return { ...o, status: nx[o.status] ?? o.status } }))
+  const reject = (id: string) => { sync(id, 'cancelled'); setList((l) => l.map((o) => (o.id === id ? { ...o, status: 'cancelled' } : o))); toast('Order rejected · guest refunded', 'hot') }
   return (
     <div>
       <PageHeader eyebrow="All channels, one board" title="Online Orders" sticker="chotu_scooter.webp" sub="Your own app, website, Swiggy, Zomato, ONDC and Magicpin in one queue. Accept, set prep time, assign riders and throttle when the kitchen is slammed."

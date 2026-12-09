@@ -35,7 +35,7 @@ export function crud(app: FastifyInstance, r: Resource) {
     const where: string[] = ['org_id = $1']; const params: unknown[] = [req.user.org]
     for (const f of r.filters ?? []) if (q[f] !== undefined && q[f] !== '') { params.push(q[f]); where.push(`${f}::text = $${params.length}`) }
     if (q.q && r.search?.length) { params.push(`%${q.q}%`); where.push('(' + r.search.map((c) => `${c} ilike $${params.length}`).join(' or ') + ')') }
-    const limit = Math.min(Number(q.limit) || 100, 500), offset = Math.max(Number(q.offset) || 0, 0)
+    const limit = Math.max(1, Math.min(Math.trunc(Number(q.limit)) || 100, 500)), offset = Math.max(Math.trunc(Number(q.offset)) || 0, 0)
     const total = (await app.db.one<{ n: number }>(`select count(*)::int as n from ${r.table} where ${where.join(' and ')}`, params))!.n
     const rows = await app.db.query(`select ${sel} from ${r.table} where ${where.join(' and ')} order by ${r.sort ?? 'created_at desc'} limit ${limit} offset ${offset}`, params)
     return { data: rows, total, limit, offset }

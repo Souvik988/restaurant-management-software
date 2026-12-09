@@ -8,6 +8,10 @@ import type { Queryable } from '../db/index.js'
 
 export default async function (app: FastifyInstance) {
   const db = app.db
+  // Every dish's recipe in one call (dish -> ingredient lines), for the recipe-costing screen
+  app.get('/api/recipes', { preHandler: app.guard('inventory:read') }, async (req) => ({
+    data: await db.query('select r.item_id, g.name as ingredient, r.qty::float as qty, g.unit, g.cost_paise from recipes r join ingredients g on g.id = r.ingredient_id join menu_items m on m.id = r.item_id where m.org_id = $1 order by r.item_id', [req.user.org]),
+  }))
   const read = app.guard('inventory:read'), write = app.guard('inventory:write')
 
   crud(app, { path: 'vendors', table: 'vendors', perm: 'inventory', filters: ['is_active', 'category'], search: ['name', 'phone'], sort: 'name', cols: {

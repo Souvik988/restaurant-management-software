@@ -94,7 +94,7 @@ export default async function (app: FastifyInstance) {
     if (q.to) { p.push(q.to); where.push(`o.created_at < $${p.length}`) }
     if (q.open === '1') where.push("o.status not in ('completed','cancelled')")
     if (q.q) { p.push(`%${q.q}%`); where.push(`(o.number::text ilike $${p.length} or c.name ilike $${p.length} or c.phone ilike $${p.length})`) }
-    const limit = Math.min(Number(q.limit) || 50, 200), offset = Math.max(Number(q.offset) || 0, 0)
+    const limit = Math.max(1, Math.min(Math.trunc(Number(q.limit)) || 50, 200)), offset = Math.max(Math.trunc(Number(q.offset)) || 0, 0)
     const total = (await db.one<any>(`select count(*)::int as n from orders o left join customers c on c.id = o.customer_id where ${where.join(' and ')}`, p))!.n
     const rows = await db.query(`select o.id, o.number, o.channel, o.type, o.status, o.total_paise, o.paid_paise, o.created_at, o.outlet_id, t.name as table_name, c.name as customer_name,
         (select count(*)::int from order_items i where i.order_id = o.id and not i.voided) as item_count

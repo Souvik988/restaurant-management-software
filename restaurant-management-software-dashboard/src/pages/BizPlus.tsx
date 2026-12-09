@@ -116,7 +116,7 @@ export function Performance() {
     <div>
       <PageHeader eyebrow="People" title="Performance" sticker="u_crown.png" sub="Who sells, who upsells, whose tables rate highest. Incentives calculate themselves." />
       <div className="grid md:grid-cols-3 gap-4 mb-5 items-end">
-        {[board[1], board[0], board[2]].map((s, i) => { const place = [2, 1, 3][i]; return (
+        {(board.length >= 3 ? [board[1], board[0], board[2]] : []).map((s, i) => { const place = [2, 1, 3][i]; return (
           <div key={s.id} className={cn('card text-center p-4 animate-rise', place === 1 ? 'block-gold pb-8' : place === 2 ? 'block-sky' : 'block-tang')} style={{ animationDelay: `${i * 100}ms` }}>
             {place === 1 && <Crown size={26} className="mx-auto animate-wiggle" />}<Avatar name={s.name} size={place === 1 ? 72 : 56} /><div className="font-display font-bold text-[22px] mt-1">{s.name}</div><div className="text-[12px] opacity-80">{s.role}</div><div className="font-display font-bold text-[30px]">{compact(s.sales)}</div><div className="text-[12px]">upsell {s.upsell}% · ★ {s.rating}</div>
           </div>
