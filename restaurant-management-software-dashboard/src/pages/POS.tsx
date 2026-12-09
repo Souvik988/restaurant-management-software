@@ -28,7 +28,7 @@ export default function POS() {
   const [cust, setCust] = useState<typeof customers[number] | null>(live() ? null : customers[3])
   const [modFor, setModFor] = useState<MenuItem | null>(null)
   const [picked, setPicked] = useState<Record<string, string>>({})
-  const openMods = (m: MenuItem) => { const d: Record<string, string> = {}; modifiers.slice(0, 3).forEach((g) => { d[g.group] = g.options[Math.min(1, g.options.length - 1)] }); setPicked(d); setModFor(m) }
+  const openMods = (m: MenuItem) => { const d: Record<string, string> = {}; modifiers.slice(0, 3).forEach((g) => { d[g.group] = g.type === 'Multi' ? '' : g.options[Math.min(1, g.options.length - 1)] }); setPicked(d); setModFor(m) }
   const [pay, setPay] = useState(false)
   const [disc, setDisc] = useState(0)
   const [pickTable, setPickTable] = useState(false)
@@ -184,11 +184,11 @@ export default function POS() {
       </aside>
 
       <Modal open={!!modFor} onClose={() => setModFor(null)} title={modFor?.name ?? ''} width={480}
-        footer={<><button className="btn btn-ghost" onClick={() => { add(modFor!); setModFor(null) }}>Skip</button><button className="btn btn-primary" onClick={() => { add(modFor!, modifiers.slice(0, 3).map((g) => picked[g.group]).filter(Boolean)); setModFor(null) }}><Check size={15} />Add to order</button></>}>
+        footer={<><button className="btn btn-ghost" onClick={() => { add(modFor!); setModFor(null) }}>Skip</button><button className="btn btn-primary" onClick={() => { add(modFor!, modifiers.slice(0, 3).flatMap((g) => (picked[g.group] ?? '').split('|')).filter(Boolean)); setModFor(null) }}><Check size={15} />Add to order</button></>}>
         {modifiers.slice(0, 3).map((g) => (
           <div key={g.group} className="mb-4">
             <div className="flex items-center gap-2 mb-2 text-[13px] font-medium">{g.group}{g.required && <Badge tone="red">Required</Badge>}<span className="text-faint text-[11.5px]">{g.type} choice</span></div>
-            <div className="flex flex-wrap gap-2">{g.options.map((o, i) => <button type="button" key={o} onClick={() => setPicked((p) => ({ ...p, [g.group]: o }))} className={cn('h-9 px-3 rounded-lg border text-[13px] cursor-pointer', picked[g.group] === o ? 'border-brand-500 bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-100' : 'border-line')}>{o}</button>)}</div>
+            <div className="flex flex-wrap gap-2">{g.options.map((o, i) => <button type="button" key={o} onClick={() => setPicked((p) => { if (g.type !== 'Multi') return { ...p, [g.group]: o }; const cur = (p[g.group] ?? '').split('|').filter(Boolean); return { ...p, [g.group]: (cur.includes(o) ? cur.filter((x) => x !== o) : [...cur, o]).join('|') } })} className={cn('h-9 px-3 rounded-lg border text-[13px] cursor-pointer', (g.type === 'Multi' ? (picked[g.group] ?? '').split('|').includes(o) : picked[g.group] === o) ? 'border-brand-500 bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-100' : 'border-line')}>{o}</button>)}</div>
           </div>
         ))}
       </Modal>
