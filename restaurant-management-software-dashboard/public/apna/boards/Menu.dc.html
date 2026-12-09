@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apna Dhaba menu</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Sans:wght@400..700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+.grain{background-color:#F1E2C8;background-image:url(/apna/assets/paper_grain.png)}
+.stk{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 8px rgba(70,40,15,.25))}
+.hl{background:linear-gradient(transparent 55%,#F2C14E 55%,#F2C14E 90%,transparent 90%)}
+.tape{background:rgba(242,193,78,.92);clip-path:polygon(2% 0,98% 6%,100% 50%,97% 100%,3% 94%,0 50%)}
+.ticket{background:radial-gradient(circle at 0 50%,#F1E2C8 11px,transparent 12px),radial-gradient(circle at 100% 50%,#F1E2C8 11px,transparent 12px),#FCF4E6}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:.85}100%{transform:translateY(-14px);opacity:0}}
+.steam{animation:steam 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,122,58,.5)}100%{box-shadow:0 0 0 10px rgba(63,122,58,0)}}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.hs{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 20px 8px}
+h1,h2,h3{font-family:Kalam,cursive;font-weight:700;letter-spacing:0 !important}
+h2:not([style*="font-size:12px"]){width:fit-content;max-width:calc(100% - 12px);padding:2px 12px 0;margin-left:-4px;background:#F2C14E;color:#1A1512;clip-path:polygon(1% 4%,99% 0,100% 52%,98.5% 100%,0 96%,1.5% 50%);transform:rotate(-1deg);line-height:1.25 !important}
+h2[style*="font-size:12px"]{font-family:'Instrument Sans',sans-serif !important}
+.ul,header h1{padding-bottom:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C30 3 70 2 118 5' stroke='%23D23F1C' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100%/100% 9px;max-width:fit-content}
+.pring{position:relative;display:inline-block}
+.pring::before{content:"";position:absolute;right:-26px;top:-2px;transform:rotate(60deg);width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg stroke='%23D23F1C' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M3 9l4 2M8 3l2 5M15 2l-2 6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+.pring::after{content:"";position:absolute;inset:-5px -9px;border:2px solid #D23F1C;border-radius:50%;transform:rotate(-5deg);pointer-events:none}
+[style*="box-shadow:0 3px 0 #9A2A10"]{position:relative}
+[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::before,[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::after{content:"";position:absolute;top:50%;width:12px;height:20px;margin-top:-10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 22'%3E%3Cg stroke='%23fff' stroke-width='2.2' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M2 4l6 3M1 11h8M2 18l6-3'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::before{left:10px}
+[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::after{right:10px;transform:scaleX(-1)}
+/* ---------- v2: depth ---------- */
+[style*="border:1.5px solid #DCC5A0"]{border:2px solid #17110E!important;box-shadow:3px 4px 0 #17110E}[style*="border:1.5px dashed #C2A06E"]{border:2px dashed #17110E!important;box-shadow:3px 4px 0 #D9B98A}[style*="border:1.5px solid #C2A06E"],[style*="border:1.5px solid #1A1512"]{border:2px solid #17110E!important;box-shadow:2px 3px 0 #17110E}[style*="box-shadow:0 3px 0 #9A2A10"]{border:2px solid #17110E!important;box-shadow:3px 4px 0 #17110E!important}[style*="box-shadow:0 3px 0 #D23F1C"]{border:2px solid #17110E!important;box-shadow:2px 3px 0 #17110E!important}[style*="border:2px solid #D23F1C"]{box-shadow:2px 3px 0 #17110E}[style*="background:#1A1512"][style*="border-radius"]{box-shadow:3px 4px 0 #D7381A}
+.lift{box-shadow:0 5px 0 -1px #D9B98A,0 18px 30px -14px rgba(90,40,8,.5)}
+.inkcard{border:2px solid #17110E !important;box-shadow:4px 5px 0 #17110E !important}
+.torn-b{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97% 100%,93% calc(100% - 7px),88% calc(100% - 1px),83% calc(100% - 8px),77% 100%,72% calc(100% - 6px),66% calc(100% - 1px),60% calc(100% - 9px),54% 100%,48% calc(100% - 6px),42% calc(100% - 2px),36% calc(100% - 9px),30% 100%,24% calc(100% - 5px),18% calc(100% - 1px),12% calc(100% - 8px),6% 100%,0 calc(100% - 6px))}
+.torn-t{clip-path:polygon(0 8px,5% 0,11% 6px,17% 1px,23% 8px,29% 0,35% 5px,41% 1px,47% 9px,53% 0,59% 6px,65% 1px,71% 8px,77% 0,83% 6px,89% 1px,95% 8px,100% 2px,100% 100%,0 100%)}
+.band-red{background:#D7381A url(/apna/assets/paper_grain.png);background-blend-mode:multiply;color:#FFF8EC}
+.band-gold{background:#FFC93C url(/apna/assets/paper_grain.png);background-blend-mode:multiply}
+.band-leaf{background:#3E8B3A url(/apna/assets/paper_grain.png);background-blend-mode:multiply;color:#FFF8EC}
+.band-mint{background:#CFE8B8 url(/apna/assets/paper_grain.png);background-blend-mode:multiply}
+.band-ink{background:#17110E;color:#FFF8EC}
+.burst{position:absolute;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,210,90,.55) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 26s linear infinite;pointer-events:none}
+header.band-red h1,.band-red .ul,.band-ink .ul{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C30 3 70 2 118 5' stroke='%23FFD25A' stroke-width='3.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* ---------- v2: display type (3D extruded hand lettering) ---------- */
+.disp{font:700 40px/1 Kalam,cursive;color:#FFD25A;-webkit-text-stroke:1.6px #17110E;paint-order:stroke fill;text-shadow:1px 1px 0 #17110E,2px 2px 0 #17110E,3px 3px 0 #17110E,4px 4px 0 #17110E,5px 5px 0 #17110E,6px 7px 0 #17110E;transform:rotate(-3deg);display:inline-block;letter-spacing:.01em}
+.disp.red{color:#FF5A36}.disp.cream{color:#FFF8EC}.disp.leaf{color:#7CC86A}
+.disp.sm{font-size:30px;text-shadow:1px 1px 0 #17110E,2px 2px 0 #17110E,3px 3px 0 #17110E,4px 5px 0 #17110E}
+/* ---------- v2: motion ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes popin{0%{opacity:0;transform:scale(.4) rotate(-14deg)}60%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+.popin{animation:popin .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes slap{0%{opacity:0;transform:scale(1.6) rotate(-10deg)}70%{opacity:1;transform:scale(.96) rotate(-1deg)}100%{transform:rotate(-1deg)}}
+h2:not([style*="font-size:12px"]){animation:slap .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,.15s)}
+@keyframes floaty{50%{transform:translateY(-8px) rotate(1.5deg)}}
+.floaty{animation:floaty 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-7deg)}92%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.wiggle{animation:wiggle 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marq{display:flex;width:max-content;animation:marq 22s linear infinite}
+@keyframes typer{0%,22%{transform:translateY(0)}25%,47%{transform:translateY(-25%)}50%,72%{transform:translateY(-50%)}75%,97%{transform:translateY(-75%)}100%{transform:translateY(-75%)}}
+.typer{display:flex;flex-direction:column;animation:typer 10s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes shine{0%,70%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(340%) skewX(-20deg)}}
+.shine{position:relative;overflow:hidden}
+.shine::marker{content:none}
+.shine>i.gl{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes drawu{from{background-size:0 9px}to{background-size:100% 9px}}
+header h1,.ul{animation:drawu .9s .25s cubic-bezier(.6,0,.2,1) both}
+@keyframes ringdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.pring::after{animation:ringdraw .7s .4s ease-out both}
+@keyframes lid{0%,18%{transform:translate(0,0) rotate(0)}32%,70%{transform:translate(40px,-72px) rotate(24deg)}84%,100%{transform:translate(0,0) rotate(0)}}
+.lid{animation:lid 5.5s cubic-bezier(.6,-.2,.3,1.3) infinite;transform-origin:80% 90%}
+@keyframes reveal{0%,20%{transform:scale(.55);opacity:0}34%,70%{transform:scale(1);opacity:1}82%,100%{transform:scale(.55);opacity:0}}
+.reveal{animation:reveal 5.5s cubic-bezier(.3,1.4,.5,1) infinite}
+@keyframes car3{0%,27%{transform:translateX(0) scale(1);z-index:3;opacity:1;filter:none}33%,60%{transform:translateX(-150px) scale(.72);z-index:1;opacity:.85;filter:saturate(.7)}63%{transform:translateX(-190px) scale(.6);opacity:0}64%{transform:translateX(190px) scale(.6);opacity:0}66%,94%{transform:translateX(150px) scale(.72);z-index:1;opacity:.85;filter:saturate(.7)}100%{transform:translateX(0) scale(1);z-index:3;opacity:1}}
+.car3{animation:car3 9s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(90px) rotate(540deg);opacity:0}}
+.conf{position:absolute;width:6px;height:10px;border-radius:2px;animation:fall 2.6s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes cycle3{0%{opacity:0;transform:scale(.5) rotate(-20deg)}6%,30%{opacity:1;transform:scale(1) rotate(0)}36%,100%{opacity:0;transform:scale(1.15) translateY(-20px)}}
+.cyc{animation:cycle3 6s cubic-bezier(.3,1.4,.5,1) infinite;animation-delay:var(--d,0s)}
+@keyframes strip{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-50%)}100%{transform:translateY(0)}}
+.strip{display:flex;flex-direction:column;animation:strip 7s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes heat{50%{opacity:.55;transform:scale(1.06)}}
+.heat{animation:heat 1.8s ease-in-out infinite}
+a,button,label{transition:transform .14s cubic-bezier(.3,1.5,.5,1)}
+a:active,button:active{transform:translateY(2px) scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div class="grain" style="position:relative;width:390px;height:2460px;overflow:hidden;font-family:'Instrument Sans',sans-serif;color:#1A1512">
+
+<header class="band-red torn-b" style="position:relative;padding:54px 16px 30px;overflow:hidden">
+  <span class="burst" style="left:120px;top:-220px;width:520px;height:520px;opacity:.45"></span>
+  <img class="floaty" src="/apna/assets/f_biryani.webp" alt="" style="position:absolute;right:-18px;top:64px;width:150px;transform:rotate(-8deg)">
+  <div style="position:relative;display:flex;align-items:center;gap:10px">
+    <a href="Home.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:14px;border:2px solid #17110E;background:#FFF8EC;box-shadow:2px 3px 0 #17110E;display:grid;place-items:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17110E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <span style="flex:1"></span>
+    <a href="Search.dc.html" aria-label="Search the menu" style="width:44px;height:44px;border-radius:14px;border:2px solid #17110E;background:#FFF8EC;box-shadow:2px 3px 0 #17110E;display:grid;place-items:center;margin-right:96px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17110E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+  </div>
+  <div style="position:relative;margin-top:14px"><span class="disp" style="font-size:50px">The menu</span>
+  <p style="margin:12px 0 0;font-size:13px;font-weight:600;color:#FFE7D6">62 dishes · cooked to order · 24 min</p></div>
+</header>
+
+<!-- veg toggle + filters -->
+<div class="hs" style="margin-top:4px;gap:8px">
+  <label style="flex:none;height:40px;padding:0 12px 0 8px;border-radius:999px;border:2px solid #17110E;background:#FFF8EC;box-shadow:2px 3px 0 #17110E;display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#3E8B3A">
+    <input type="checkbox" aria-label="Veg only" style="position:absolute;opacity:0">
+    <span style="width:34px;height:20px;border-radius:999px;background:#CDB48C;position:relative"><span style="position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff"></span></span>Veg only
+  </label>
+  <button style="flex:none;height:40px;padding:0 14px;border-radius:999px;border:2px solid #17110E;background:#FFF8EC;box-shadow:2px 3px 0 #17110E;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17110E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Filters</button>
+  <button style="flex:none;height:40px;padding:0 14px;border-radius:999px;border:2px solid #17110E;background:#FFC93C;box-shadow:2px 3px 0 #17110E;font-weight:700;font-size:13px">Bestsellers</button>
+  <button style="flex:none;height:40px;padding:0 14px;border-radius:999px;border:2px solid #17110E;background:#9FD27F;box-shadow:2px 3px 0 #17110E;font-weight:700;font-size:13px">High protein</button>
+  <button style="flex:none;height:40px;padding:0 14px;border-radius:999px;border:2px solid #17110E;background:#FFF8EC;box-shadow:2px 3px 0 #17110E;font-weight:700;font-size:13px">Under ₹250</button>
+  <button style="flex:none;height:40px;padding:0 14px;border-radius:999px;border:2px solid #17110E;background:#FF8A5B;box-shadow:2px 3px 0 #17110E;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px"><img src="/apna/assets/d_chilli.png" alt="" style="width:16px">Spicy</button>
+</div>
+
+<!-- sticky category tabs -->
+<nav aria-label="Menu sections" style="position:sticky;top:0;z-index:3;margin-top:10px;background:#17110E;border-top:2px solid #17110E;border-bottom:2px solid #17110E">
+  <div class="hs" style="gap:8px;padding:8px 16px">
+    <a href="#rec" style="flex:none;height:34px;padding:0 14px;border-radius:999px;background:#FFC93C;color:#17110E;font-weight:800;font-size:14px;display:grid;place-items:center">Recommended</a>
+    <a href="#biryani" style="flex:none;height:34px;padding:0 12px;font-weight:600;font-size:14px;color:#FFF8EC;display:grid;place-items:center">Biryani</a>
+    <a href="#tandoor" style="flex:none;height:34px;padding:0 12px;font-weight:600;font-size:14px;color:#FFF8EC;display:grid;place-items:center">Tandoor</a>
+    <a href="#curries" style="flex:none;height:34px;padding:0 12px;font-weight:600;font-size:14px;color:#FFF8EC;display:grid;place-items:center">Curries</a>
+    <a href="#breads" style="flex:none;height:34px;padding:0 12px;font-weight:600;font-size:14px;color:#FFF8EC;display:grid;place-items:center">Breads</a>
+    <a href="#meetha" style="flex:none;height:34px;padding:0 12px;font-weight:600;font-size:14px;color:#FFF8EC;display:grid;place-items:center">Meetha</a>
+  </div>
+</nav>
+
+<main style="padding:0 20px">
+  <section id="rec" style="padding-top:22px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <h2 style="margin:0;font:900 24px Kalam">Recommended</h2>
+      <span style="font:700 20px Caveat;color:#D7381A">(chef ki pasand)</span>
+    </div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-bottom:1.5px dashed #CFB287;">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Non-veg" style="width:13px;height:13px;flex:none;border:1.5px solid #B42318;border-radius:2px;display:grid;place-items:center;box-sizing:border-box"><span style="width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:6px solid #B42318"></span></span><span class="tape" style="align-self:flex-start;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Bestseller</span></div>
+    <a href="Dish.dc.html" style="font:800 18px/1.2 Kalam">Dum Chicken Biryani</a>
+    <span style="align-self:flex-start;margin:4px 0 2px 8px;font:700 19px Kalam" class="pring">₹349</span>
+    <span style="font-size:12px;color:#3F7A3A;font-weight:600">★ 4.8 <span style="color:#6E6157;font-weight:500">· 2.1k loved it</span></span>
+    <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4A3F37;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Sealed handi, slow coal dum, saffron and fried onion. Comes with salan and raita.</p>
+    <span style="align-self:flex-start;margin-top:2px;padding:5px 10px;border-radius:999px;background:#F5DFA8;font-size:12px;font-weight:600;color:#5C3B06">✎ Leg piece on request · +₹30</span>
+  </div>
+  <div style="flex:none;width:124px;display:flex;flex-direction:column;align-items:center">
+    <a href="Dish.dc.html" aria-label="Open Dum Chicken Biryani" style="width:124px;height:116px;border-radius:20px;background:#FFC93C;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E;display:grid;place-items:center;overflow:hidden"><img class="stk" src="/apna/assets/f_biryani.webp" alt="Dum Chicken Biryani" style="width:108px;max-height:104px;object-fit:contain"></a>
+    <a href="Customise.dc.html" style="margin-top:-18px;position:relative;width:98px;height:38px;border-radius:12px;background:#FFF8EC;border:2px solid #17110E;color:#D7381A;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:2px 3px 0 #17110E">ADD +</a>
+    <span style="margin-top:6px;font-size:11px;color:#6E6157">customisable</span>
+  </div>
+</div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-bottom:1.5px dashed #CFB287;">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Non-veg" style="width:13px;height:13px;flex:none;border:1.5px solid #B42318;border-radius:2px;display:grid;place-items:center;box-sizing:border-box"><span style="width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:6px solid #B42318"></span></span><span class="tape" style="align-self:flex-start;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Chef’s pick</span></div>
+    <a href="Dish.dc.html" style="font:800 18px/1.2 Kalam">Butter Chicken</a>
+    <span style="align-self:flex-start;margin:4px 0 2px 8px;font:700 19px Kalam" class="pring">₹329</span>
+    <span style="font-size:12px;color:#3F7A3A;font-weight:600">★ 4.7 <span style="color:#6E6157;font-weight:500">· 3.4k loved it</span></span>
+    <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4A3F37;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Tandoor-charred chicken in a slow tomato, butter and kasuri methi gravy.</p>
+    <span style="align-self:flex-start;margin-top:2px;padding:5px 10px;border-radius:999px;background:#F5DFA8;font-size:12px;font-weight:600;color:#5C3B06">✎ Make it less spicy · free</span>
+  </div>
+  <div style="flex:none;width:124px;display:flex;flex-direction:column;align-items:center">
+    <a href="Dish.dc.html" aria-label="Open Butter Chicken" style="width:124px;height:116px;border-radius:20px;background:#9FD27F;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E;display:grid;place-items:center;overflow:hidden"><img class="stk" src="/apna/assets/f_butter_chicken.webp" alt="Butter Chicken" style="width:108px;max-height:104px;object-fit:contain"></a>
+    <a href="Customise.dc.html" style="margin-top:-18px;position:relative;width:98px;height:38px;border-radius:12px;background:#FFF8EC;border:2px solid #17110E;color:#D7381A;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:2px 3px 0 #17110E">ADD +</a>
+    <span style="margin-top:6px;font-size:11px;color:#6E6157">customisable</span>
+  </div>
+</div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-bottom:1.5px dashed #CFB287;">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Veg" style="width:13px;height:13px;flex:none;border:1.5px solid #3F7A3A;border-radius:2px;display:grid;place-items:center;box-sizing:border-box"><span style="width:6px;height:6px;border-radius:50%;background:#3F7A3A"></span></span><span class="tape" style="align-self:flex-start;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Bestseller</span></div>
+    <a href="Dish.dc.html" style="font:800 18px/1.2 Kalam">Dal Makhani</a>
+    <span style="align-self:flex-start;margin:4px 0 2px 8px;font:700 19px Kalam" class="pring">₹229</span>
+    <span style="font-size:12px;color:#3F7A3A;font-weight:600">★ 4.8 <span style="color:#6E6157;font-weight:500">· 2.4k loved it</span></span>
+    <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4A3F37;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Black urad simmered overnight on the tandoor’s last coals, finished with white butter.</p>
+    
+  </div>
+  <div style="flex:none;width:124px;display:flex;flex-direction:column;align-items:center">
+    <a href="Dish.dc.html" aria-label="Open Dal Makhani" style="width:124px;height:116px;border-radius:20px;background:#8FD0DA;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E;display:grid;place-items:center;overflow:hidden"><img class="stk" src="/apna/assets/f_dal_makhani.webp" alt="Dal Makhani" style="width:108px;max-height:104px;object-fit:contain"></a>
+    <a href="Customise.dc.html" style="margin-top:-18px;position:relative;width:98px;height:38px;border-radius:12px;background:#FFF8EC;border:2px solid #17110E;color:#D7381A;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:2px 3px 0 #17110E">ADD +</a>
+    <span style="margin-top:6px;font-size:11px;color:#6E6157">customisable</span>
+  </div>
+</div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-bottom:1.5px dashed #CFB287;">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Veg" style="width:13px;height:13px;flex:none;border:1.5px solid #3F7A3A;border-radius:2px;display:grid;place-items:center;box-sizing:border-box"><span style="width:6px;height:6px;border-radius:50%;background:#3F7A3A"></span></span></div>
+    <a href="Dish.dc.html" style="font:800 18px/1.2 Kalam">Paneer Tikka</a>
+    <span style="align-self:flex-start;margin:4px 0 2px 8px;font:700 19px Kalam" class="pring">₹279</span>
+    <span style="font-size:12px;color:#3F7A3A;font-weight:600">★ 4.7 <span style="color:#6E6157;font-weight:500">· 1.2k loved it</span></span>
+    <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4A3F37;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Malai paneer, peppers and onion in hung-curd marinade, charred in the tandoor.</p>
+    <span style="align-self:flex-start;margin-top:2px;padding:5px 10px;border-radius:999px;background:#F5DFA8;font-size:12px;font-weight:600;color:#5C3B06">✎ Extra mint chutney · free</span>
+  </div>
+  <div style="flex:none;width:124px;display:flex;flex-direction:column;align-items:center">
+    <a href="Dish.dc.html" aria-label="Open Paneer Tikka" style="width:124px;height:116px;border-radius:20px;background:#9FD27F;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E;display:grid;place-items:center;overflow:hidden"><img class="stk" src="/apna/assets/f_paneer_tikka.webp" alt="Paneer Tikka" style="width:108px;max-height:104px;object-fit:contain"></a>
+    <a href="Customise.dc.html" style="margin-top:-18px;position:relative;width:98px;height:38px;border-radius:12px;background:#FFF8EC;border:2px solid #17110E;color:#D7381A;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:2px 3px 0 #17110E">ADD +</a>
+    <span style="margin-top:6px;font-size:11px;color:#6E6157">customisable</span>
+  </div>
+</div>
+  </section>
+
+  <aside style="position:relative;margin:8px 0 6px;padding:16px 16px 16px 64px;border-radius:18px;background:#3E8B3A;color:#FFF8EC;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E">
+    <img src="/apna/assets/d_roti_stack.png" alt="" style="position:absolute;left:10px;top:14px;width:44px;filter:invert(1)">
+    <p style="margin:0;font:700 21px/1.2 Caveat;color:#FFD25A">chef says: dal makhani with 2 butter naan is the real combo</p>
+    <p style="margin:6px 0 0;font-size:13px;color:#E8F5DA">Add both for ₹347 · save ₹0, gain everything</p>
+  </aside>
+
+  <section id="biryani" style="padding-top:22px">
+    <div class="band-gold" style="position:relative;margin:0 -20px;height:118px;border-top:2px solid #17110E;border-bottom:2px solid #17110E;overflow:hidden;display:flex;align-items:center;padding:0 20px">
+      <span class="burst" style="left:180px;top:-120px;width:360px;height:360px;opacity:.5"></span>
+      <div style="position:relative;flex:1"><span class="disp red" style="font-size:38px">Biryani!</span><p style="margin:8px 0 0;font:700 17px Caveat">dum pe pakki · 4 kinds · from ₹249</p></div>
+      <img class="stk floaty" src="/apna/assets/f_biryani.webp" alt="" style="position:relative;width:128px">
+    </div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-bottom:1.5px dashed #CFB287;">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Non-veg" style="width:13px;height:13px;flex:none;border:1.5px solid #B42318;border-radius:2px;display:grid;place-items:center;box-sizing:border-box"><span style="width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:6px solid #B42318"></span></span><span class="tape" style="align-self:flex-start;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Bestseller</span></div>
+    <a href="Dish.dc.html" style="font:800 18px/1.2 Kalam">Dum Chicken Biryani</a>
+    <span style="align-self:flex-start;margin:4px 0 2px 8px;font:700 19px Kalam" class="pring">₹349</span>
+    <span style="font-size:12px;color:#3F7A3A;font-weight:600">★ 4.8 <span style="color:#6E6157;font-weight:500">· 2.1k loved it</span></span>
+    <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4A3F37;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Sealed handi, slow coal dum, saffron and fried onion. Comes with salan and raita.</p>
+    <span style="align-self:flex-start;margin-top:2px;padding:5px 10px;border-radius:999px;background:#F5DFA8;font-size:12px;font-weight:600;color:#5C3B06">✎ Leg piece on request · +₹30</span>
+  </div>
+  <div style="flex:none;width:124px;display:flex;flex-direction:column;align-items:center">
+    <a href="Dish.dc.html" aria-label="Open Dum Chicken Biryani" style="width:124px;height:116px;border-radius:20px;background:#FFC93C;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E;display:grid;place-items:center;overflow:hidden"><img class="stk" src="/apna/assets/f_biryani.webp" alt="Dum Chicken Biryani" style="width:108px;max-height:104px;object-fit:contain"></a>
+    <a href="Customise.dc.html" style="margin-top:-18px;position:relative;width:98px;height:38px;border-radius:12px;background:#FFF8EC;border:2px solid #17110E;color:#D7381A;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:2px 3px 0 #17110E">ADD +</a>
+    <span style="margin-top:6px;font-size:11px;color:#6E6157">customisable</span>
+  </div>
+</div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-bottom:1.5px dashed #CFB287;">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Veg" style="width:13px;height:13px;flex:none;border:1.5px solid #3F7A3A;border-radius:2px;display:grid;place-items:center;box-sizing:border-box"><span style="width:6px;height:6px;border-radius:50%;background:#3F7A3A"></span></span></div>
+    <a href="Dish.dc.html" style="font:800 18px/1.2 Kalam">Rajma Chawal</a>
+    <span style="align-self:flex-start;margin:4px 0 2px 8px;font:700 19px Kalam" class="pring">₹199</span>
+    <span style="font-size:12px;color:#3F7A3A;font-weight:600">★ 4.7 <span style="color:#6E6157;font-weight:500">· 1.3k loved it</span></span>
+    <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4A3F37;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Sunday-style Jammu rajma over steamed basmati.</p>
+    
+  </div>
+  <div style="flex:none;width:124px;display:flex;flex-direction:column;align-items:center">
+    <a href="Dish.dc.html" aria-label="Open Rajma Chawal" style="width:124px;height:116px;border-radius:20px;background:#9FD27F;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E;display:grid;place-items:center;overflow:hidden"><img class="stk" src="/apna/assets/f_rajma_chawal.webp" alt="Rajma Chawal" style="width:108px;max-height:104px;object-fit:contain"></a>
+    <a href="Customise.dc.html" style="margin-top:-18px;position:relative;width:98px;height:38px;border-radius:12px;background:#FFF8EC;border:2px solid #17110E;color:#D7381A;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:2px 3px 0 #17110E">ADD +</a>
+    <span style="margin-top:6px;font-size:11px;color:#6E6157">customisable</span>
+  </div>
+</div>
+  </section>
+
+  <section id="tandoor" style="padding-top:22px">
+    <div class="band-ink" style="position:relative;margin:0 -20px;height:118px;overflow:hidden;display:flex;align-items:center;padding:0 20px">
+      <span class="burst" style="left:170px;top:-120px;width:360px;height:360px;opacity:.25"></span>
+      <div style="position:relative;flex:1"><span class="disp" style="font-size:34px">Tandoor se</span><p style="margin:8px 0 0;font:700 17px Caveat;color:#FFC93C">coal-fired at 480°C · 9 kinds · high protein</p></div>
+      <img class="stk heat" src="/apna/assets/f_tandoori_chicken.webp" alt="" style="position:relative;width:124px">
+    </div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-bottom:1.5px dashed #CFB287;">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Non-veg" style="width:13px;height:13px;flex:none;border:1.5px solid #B42318;border-radius:2px;display:grid;place-items:center;box-sizing:border-box"><span style="width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:6px solid #B42318"></span></span><span class="tape" style="align-self:flex-start;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Spicy</span></div>
+    <a href="Dish.dc.html" style="font:800 18px/1.2 Kalam">Tandoori Chicken · Half</a>
+    <span style="align-self:flex-start;margin:4px 0 2px 8px;font:700 19px Kalam" class="pring">₹299</span>
+    <span style="font-size:12px;color:#3F7A3A;font-weight:600">★ 4.6 <span style="color:#6E6157;font-weight:500">· 1.6k loved it</span></span>
+    <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4A3F37;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Overnight marinade, Kashmiri chilli and mustard oil. With lachha onion.</p>
+    
+  </div>
+  <div style="flex:none;width:124px;display:flex;flex-direction:column;align-items:center">
+    <a href="Dish.dc.html" aria-label="Open Tandoori Chicken · Half" style="width:124px;height:116px;border-radius:20px;background:#8FD0DA;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E;display:grid;place-items:center;overflow:hidden"><img class="stk" src="/apna/assets/f_tandoori_chicken.webp" alt="Tandoori Chicken · Half" style="width:108px;max-height:104px;object-fit:contain"></a>
+    <a href="Customise.dc.html" style="margin-top:-18px;position:relative;width:98px;height:38px;border-radius:12px;background:#FFF8EC;border:2px solid #17110E;color:#D7381A;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:2px 3px 0 #17110E">ADD +</a>
+    <span style="margin-top:6px;font-size:11px;color:#6E6157">customisable</span>
+  </div>
+</div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-bottom:1.5px dashed #CFB287;">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Non-veg" style="width:13px;height:13px;flex:none;border:1.5px solid #B42318;border-radius:2px;display:grid;place-items:center;box-sizing:border-box"><span style="width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:6px solid #B42318"></span></span></div>
+    <a href="Dish.dc.html" style="font:800 18px/1.2 Kalam">Mutton Seekh Kebab</a>
+    <span style="align-self:flex-start;margin:4px 0 2px 8px;font:700 19px Kalam" class="pring">₹369</span>
+    <span style="font-size:12px;color:#3F7A3A;font-weight:600">★ 4.7 <span style="color:#6E6157;font-weight:500">· 870 loved it</span></span>
+    <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4A3F37;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Hand-minced mutton, green chilli and ginger on iron skewers. 4 pieces.</p>
+    
+  </div>
+  <div style="flex:none;width:124px;display:flex;flex-direction:column;align-items:center">
+    <a href="Dish.dc.html" aria-label="Open Mutton Seekh Kebab" style="width:124px;height:116px;border-radius:20px;background:#8FD0DA;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E;display:grid;place-items:center;overflow:hidden"><img class="stk" src="/apna/assets/f_seekh_kebab.webp" alt="Mutton Seekh Kebab" style="width:108px;max-height:104px;object-fit:contain"></a>
+    <a href="Customise.dc.html" style="margin-top:-18px;position:relative;width:98px;height:38px;border-radius:12px;background:#FFF8EC;border:2px solid #17110E;color:#D7381A;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:2px 3px 0 #17110E">ADD +</a>
+    <span style="margin-top:6px;font-size:11px;color:#6E6157">customisable</span>
+  </div>
+</div>
+    <div style="display:flex;gap:14px;padding:18px 0;">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span role="img" aria-label="Veg" style="width:13px;height:13px;flex:none;border:1.5px solid #3F7A3A;border-radius:2px;display:grid;place-items:center;box-sizing:border-box"><span style="width:6px;height:6px;border-radius:50%;background:#3F7A3A"></span></span></div>
+    <a href="Dish.dc.html" style="font:800 18px/1.2 Kalam">Butter Naan</a>
+    <span style="align-self:flex-start;margin:4px 0 2px 8px;font:700 19px Kalam" class="pring">₹59</span>
+    <span style="font-size:12px;color:#3F7A3A;font-weight:600">★ 4.8 <span style="color:#6E6157;font-weight:500">· 5.2k loved it</span></span>
+    <p style="margin:2px 0 0;font-size:13px;line-height:1.45;color:#4A3F37;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Slapped on the tandoor wall to order and brushed with white butter.</p>
+    <span style="align-self:flex-start;margin-top:2px;padding:5px 10px;border-radius:999px;background:#F5DFA8;font-size:12px;font-weight:600;color:#5C3B06">✎ Extra crisp · free</span>
+  </div>
+  <div style="flex:none;width:124px;display:flex;flex-direction:column;align-items:center">
+    <a href="Dish.dc.html" aria-label="Open Butter Naan" style="width:124px;height:116px;border-radius:20px;background:#FF8A5B;border:2px solid #17110E;box-shadow:3px 4px 0 #17110E;display:grid;place-items:center;overflow:hidden"><img class="stk" src="/apna/assets/f_butter_naan.webp" alt="Butter Naan" style="width:108px;max-height:104px;object-fit:contain"></a>
+    <a href="Customise.dc.html" style="margin-top:-18px;position:relative;width:98px;height:38px;border-radius:12px;background:#FFF8EC;border:2px solid #17110E;color:#D7381A;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:2px 3px 0 #17110E">ADD +</a>
+    <span style="margin-top:6px;font-size:11px;color:#6E6157">customisable</span>
+  </div>
+</div>
+  </section>
+</main>
+
+<!-- jump to section -->
+<button style="position:absolute;right:16px;bottom:200px;height:48px;padding:0 18px;border-radius:999px;border:2px solid #FFF8EC;background:#17110E;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:2px 3px 0 #D7381A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 7s1 3 3 3v8"/></svg> Jump to</button>
+
+<div style="position:absolute;left:14px;right:14px;bottom:96px;z-index:6">
+  <div style="margin:0 18px;height:26px;border-radius:12px 12px 0 0;background:#3E8B3A;color:#fff;overflow:hidden;font-size:12px;font-weight:700;text-align:center;border:2px solid #17110E;border-bottom:0;position:relative">
+    <div class="strip"><span style="height:24px;line-height:24px">Yay! Free delivery unlocked</span><span style="height:24px;line-height:24px">₹100 off applied with DHABA100</span></div>
+    <span class="conf" style="left:12%;top:0;background:#FFD25A"></span><span class="conf" style="--d:.8s;left:82%;top:0;background:#FF8A5B"></span><span class="conf" style="--d:1.5s;left:60%;top:0;background:#fff"></span>
+  </div>
+  <a href="Cart.dc.html" class="shine" style="height:60px;border-radius:20px;background:#D7381A;color:#fff;display:flex;align-items:center;gap:12px;padding:0 10px 0 8px;border:2px solid #17110E;box-shadow:3px 5px 0 #17110E"><i class="gl"></i>
+    <span style="display:flex"><img class="stk" src="/apna/assets/f_biryani.webp" alt="" style="width:40px"><img class="stk" src="/apna/assets/f_butter_naan.webp" alt="" style="width:36px;margin-left:-16px"><img class="stk" src="/apna/assets/f_dal_makhani.webp" alt="" style="width:36px;margin-left:-16px"></span>
+    <span style="flex:1"><b style="font-size:16px">View cart</b><span style="display:block;font-size:12px;opacity:.92">3 items · ₹696 · 24 min</span></span>
+    <span style="width:40px;height:40px;border-radius:12px;background:#FFF8EC;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D7381A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+  </a>
+</div>
+<nav aria-label="Main" style="position:absolute;left:12px;right:12px;bottom:18px;height:66px;border-radius:22px;background:#FCF4E6;border:2px solid #1A1512;box-shadow:0 3px 0 #1A1512;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:0 6px;z-index:5">
+  <a href="Home.dc.html" style="color:#4A3F37;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="Menu.dc.html" aria-current="page" style="height:50px;border-radius:16px;background:#D23F1C;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 7s1 3 3 3v8"/></svg>Menu</a>
+  <a href="BookTable.dc.html" style="color:#4A3F37;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Table</a>
+  <a href="Orders.dc.html" style="color:#4A3F37;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Orders</a>
+  <a href="Profile.dc.html" style="color:#4A3F37;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2460}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

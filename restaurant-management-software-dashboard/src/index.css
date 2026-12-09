@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ServeOS · "Sketchbook Kraft" — the same paper, ink and tomato as the Apna Dhaba app. */
+@layer base {
+  :root {
+    --font-sans: "Inter Variable", Inter, system-ui, sans-serif; --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif; --font-hand: "Inter Variable", Inter, system-ui, sans-serif;
+    --b50: 255 241 234; --b100: 255 221 204; --b200: 255 186 156; --b300: 251 143 104; --b400: 239 99 57; --b500: 215 56 26; --b600: 188 47 20; --b700: 154 42 16; --b800: 120 33 14; --b900: 83 23 10; --b950: 50 13 5;
+    --bg: 246 235 214;       /* kagaz paper */
+    --surface: 255 250 241;  /* card cream */
+    --sunken: 242 228 204;
+    --line: 226 205 170;
+    --ink: 23 17 14;         /* syahi */
+    --sub: 84 70 60;
+    --faint: 128 112 98;
+    --edge: 23 17 14;        /* hard ink shadow */
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 24 18 15;
+    --surface: 35 27 22;
+    --sunken: 30 23 19;
+    --line: 66 52 43;
+    --ink: 255 244 226;
+    --sub: 214 196 174;
+    --faint: 160 142 122;
+    --edge: 0 0 0;
+    color-scheme: dark;
+  }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'tnum', 'cv11', 'ss01';
+    font-size: 14px;
+    background-image: url(/apna/assets/paper_grain.png);
+    background-blend-mode: multiply;
+  }
+  .dark body { background-image: none; }
+  ::selection { background: rgb(255 201 60 / .55); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+  *::-webkit-scrollbar { width: 9px; height: 9px; }
+  *::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 8px; }
+  :focus-visible { outline: 2.5px solid rgb(var(--b500)); outline-offset: 2px; border-radius: 8px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  /* surfaces */
+  .card { @apply bg-surface border-[1.5px] border-edge rounded-xl2 shadow-card; }
+  .card-hover { @apply transition-[transform,box-shadow] duration-200 hover:-translate-x-[1px] hover:-translate-y-[2px] hover:shadow-lift; }
+  .card-pad { @apply p-5; }
+  .soft { @apply bg-surface border border-line rounded-xl; }
+  /* Colour is semantic, not decorative: every legacy "fill" renders as a calm surface.
+     Status colour comes from Badge/Stat deltas/charts (red danger, green good, amber warning, blue info). */
+  .block-gold, .block-red, .block-leaf, .block-sky, .block-pink, .block-tang { @apply bg-surface text-ink border-[1.5px] border-edge; }
+  .block-ink { @apply bg-brand-700 text-white border-[1.5px] border-edge; }
+
+  /* type */
+  .h-title { @apply font-display font-extrabold text-[28px] leading-[1.12] tracking-[-0.025em] relative inline-block pb-2; }
+  .h-title::after { content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: 44px; border-radius: 4px; background: rgb(var(--b500));
+    transform-origin: left; animation: growx .7s .1s cubic-bezier(.22,1,.36,1) both; }
+  .h-disp { @apply font-display font-bold; }
+  .tape { @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-[11px] font-bold uppercase tracking-[.1em]; }
+  .tape::before { content: ''; width: 6px; height: 6px; border-radius: 99px; background: rgb(var(--b500)); }
+  .dark .tape { @apply bg-brand-500/15 text-brand-300 border-brand-500/30; }
+  .hand { @apply font-hand; }
+  html:not([data-type='friendly']) .font-hand { font-size: 12.5px !important; font-weight: 600; letter-spacing: 0; line-height: 1.2; }
+  .font-display { font-variant-numeric: tabular-nums; }
+  .eyebrow { @apply text-[11px] uppercase tracking-[0.14em] font-bold text-faint; }
+  .num { font-variant-numeric: tabular-nums; }
+  .hl { background: linear-gradient(transparent 55%, #FFD25A 55%, #FFD25A 90%, transparent 90%); }
+
+  /* buttons: ink outline + pressed lip */
+  .btn { @apply relative inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-xl text-[13px] font-semibold transition-[transform,box-shadow,background-color] duration-100 disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap select-none; }
+  .btn-primary { @apply bg-brand-500 text-white border-[1.5px] border-edge shadow-hard hover:bg-brand-600 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none overflow-hidden; }
+  .btn-hot { @apply bg-brand-500 text-white border-[1.5px] border-edge shadow-hard hover:bg-brand-600 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none overflow-hidden; }
+  .btn-ink { @apply bg-surface text-ink border-[1.5px] border-edge shadow-hard hover:bg-sunken active:translate-x-[2px] active:translate-y-[2px] active:shadow-none; }
+  .btn-leaf { @apply bg-leaf-500 text-white border-[1.5px] border-edge shadow-hard hover:bg-leaf-600 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none; }
+  .btn-ghost { @apply text-sub hover:bg-sunken hover:text-ink; }
+  .btn-outline { @apply border-[1.5px] border-edge bg-surface hover:bg-sunken text-ink shadow-hard active:translate-x-[2px] active:translate-y-[2px] active:shadow-none; }
+  .btn-sm { @apply h-8 px-2.5 text-[12.5px] rounded-lg; }
+  .btn-lg { @apply h-11 px-5 text-[14.5px]; }
+  .btn-icon { @apply h-9 w-9 px-0; }
+  .shine-on::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .45), transparent); animation: shine 3.2s ease-in-out infinite; }
+
+  .input { @apply h-9 w-full rounded-xl border-[1.5px] border-line bg-surface px-3 text-[13px] outline-none placeholder:text-faint focus:border-edge focus:shadow-hard transition; }
+  .chip { @apply inline-flex items-center gap-1 h-6 px-2 rounded-full text-[11.5px] font-semibold whitespace-nowrap; }
+  .tab { @apply h-8 px-3 rounded-lg text-[13px] font-semibold text-sub hover:text-ink transition; }
+  .tab-on { @apply bg-surface text-ink border-[1.5px] border-edge shadow-hard; }
+  .tbl th { @apply text-left text-[11px] uppercase tracking-[0.1em] font-bold text-faint px-4 py-2.5 border-b-[1.5px] border-line bg-sunken/70 whitespace-nowrap; }
+  .tbl td { @apply px-4 py-3 border-b border-line/70 text-[13px] align-middle; }
+  .tbl tbody tr { @apply hover:bg-haldi-50 dark:hover:bg-white/[.03] transition-colors; }
+  .veg { @apply inline-grid place-items-center w-3.5 h-3.5 border-[1.5px] border-leaf-500 rounded-[3px] shrink-0 bg-white; }
+  .veg::after { content: ''; @apply w-1.5 h-1.5 rounded-full bg-leaf-500; }
+  .nonveg { @apply inline-grid place-items-center w-3.5 h-3.5 border-[1.5px] border-chili-600 rounded-[3px] shrink-0 bg-white; }
+  .nonveg::after { content: ''; width: 0; height: 0; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-bottom: 6px solid #B42318; }
+  .paper { background: #FFF8EC url(/apna/assets/paper_grain.png); background-blend-mode: multiply; color: #1b1512; }
+  .kraft { background: #E4C99D url(/apna/assets/paper_grain.png); background-blend-mode: multiply; }
+  .zigzag-b { -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%; }
+  .torn-b { -webkit-mask: radial-gradient(8px 6px at 50% 100%, #0000 98%, #000) 50% / 14px 100%; mask: radial-gradient(8px 6px at 50% 100%, #0000 98%, #000) 50% / 14px 100%; }
+  .grid-dots { background-image: radial-gradient(rgb(var(--line)) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+  .stk { filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 6px rgba(70,40,15,.28)); }
+  .burst-bg { background: repeating-conic-gradient(from 0deg, rgb(255 255 255 / .18) 0 9deg, transparent 9deg 18deg); }
+  .stagger > * { @apply animate-rise; }
+  .stagger > *:nth-child(2) { animation-delay: 50ms } .stagger > *:nth-child(3) { animation-delay: 100ms }
+  .stagger > *:nth-child(4) { animation-delay: 150ms } .stagger > *:nth-child(5) { animation-delay: 200ms }
+  .stagger > *:nth-child(6) { animation-delay: 250ms } .stagger > *:nth-child(n+7) { animation-delay: 300ms }
+}
+
+/* charts: cleaner marks, tabular figures, consistent type */
+.recharts-cartesian-axis-tick-value, .recharts-legend-item-text { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.recharts-bar-rectangle path, .recharts-rectangle { stroke: none !important; }
+.recharts-pie-sector path { stroke: rgb(var(--surface)) !important; stroke-width: 2px !important; }
+.recharts-area-curve, .recharts-line-curve { stroke-linecap: round; stroke-linejoin: round; }
+.recharts-cartesian-grid-horizontal line { stroke-opacity: .7; }
+.recharts-tooltip-cursor { fill: rgb(var(--sunken)) !important; opacity: .7; }

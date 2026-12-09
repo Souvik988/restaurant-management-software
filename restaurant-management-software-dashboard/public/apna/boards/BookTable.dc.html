@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a table</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Sans:wght@400..700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+.grain{background-color:#F1E2C8;background-image:url(/apna/assets/paper_grain.png)}
+.stk{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 8px rgba(70,40,15,.25))}
+.hl{background:linear-gradient(transparent 55%,#F2C14E 55%,#F2C14E 90%,transparent 90%)}
+.tape{background:rgba(242,193,78,.92);clip-path:polygon(2% 0,98% 6%,100% 50%,97% 100%,3% 94%,0 50%)}
+.ticket{background:radial-gradient(circle at 0 50%,#F1E2C8 11px,transparent 12px),radial-gradient(circle at 100% 50%,#F1E2C8 11px,transparent 12px),#FCF4E6}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:.85}100%{transform:translateY(-14px);opacity:0}}
+.steam{animation:steam 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,122,58,.5)}100%{box-shadow:0 0 0 10px rgba(63,122,58,0)}}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.hs{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 20px 8px}
+h1,h2,h3{font-family:Kalam,cursive;font-weight:700;letter-spacing:0 !important}
+h2:not([style*="font-size:12px"]){width:fit-content;max-width:calc(100% - 12px);padding:2px 12px 0;margin-left:-4px;background:#F2C14E;color:#1A1512;clip-path:polygon(1% 4%,99% 0,100% 52%,98.5% 100%,0 96%,1.5% 50%);transform:rotate(-1deg);line-height:1.25 !important}
+h2[style*="font-size:12px"]{font-family:'Instrument Sans',sans-serif !important}
+.ul,header h1{padding-bottom:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C30 3 70 2 118 5' stroke='%23D23F1C' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100%/100% 9px;max-width:fit-content}
+.pring{position:relative;display:inline-block}
+.pring::before{content:"";position:absolute;right:-26px;top:-2px;transform:rotate(60deg);width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg stroke='%23D23F1C' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M3 9l4 2M8 3l2 5M15 2l-2 6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+.pring::after{content:"";position:absolute;inset:-5px -9px;border:2px solid #D23F1C;border-radius:50%;transform:rotate(-5deg);pointer-events:none}
+[style*="box-shadow:0 3px 0 #9A2A10"]{position:relative}
+[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::before,[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::after{content:"";position:absolute;top:50%;width:12px;height:20px;margin-top:-10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 22'%3E%3Cg stroke='%23fff' stroke-width='2.2' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M2 4l6 3M1 11h8M2 18l6-3'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::before{left:10px}
+[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::after{right:10px;transform:scaleX(-1)}
+/* ---------- v2: depth ---------- */
+[style*="border:1.5px solid #DCC5A0"]{border:2px solid #17110E!important;box-shadow:3px 4px 0 #17110E}[style*="border:1.5px dashed #C2A06E"]{border:2px dashed #17110E!important;box-shadow:3px 4px 0 #D9B98A}[style*="border:1.5px solid #C2A06E"],[style*="border:1.5px solid #1A1512"]{border:2px solid #17110E!important;box-shadow:2px 3px 0 #17110E}[style*="box-shadow:0 3px 0 #9A2A10"]{border:2px solid #17110E!important;box-shadow:3px 4px 0 #17110E!important}[style*="box-shadow:0 3px 0 #D23F1C"]{border:2px solid #17110E!important;box-shadow:2px 3px 0 #17110E!important}[style*="border:2px solid #D23F1C"]{box-shadow:2px 3px 0 #17110E}[style*="background:#1A1512"][style*="border-radius"]{box-shadow:3px 4px 0 #D7381A}
+.lift{box-shadow:0 5px 0 -1px #D9B98A,0 18px 30px -14px rgba(90,40,8,.5)}
+.inkcard{border:2px solid #17110E !important;box-shadow:4px 5px 0 #17110E !important}
+.torn-b{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97% 100%,93% calc(100% - 7px),88% calc(100% - 1px),83% calc(100% - 8px),77% 100%,72% calc(100% - 6px),66% calc(100% - 1px),60% calc(100% - 9px),54% 100%,48% calc(100% - 6px),42% calc(100% - 2px),36% calc(100% - 9px),30% 100%,24% calc(100% - 5px),18% calc(100% - 1px),12% calc(100% - 8px),6% 100%,0 calc(100% - 6px))}
+.torn-t{clip-path:polygon(0 8px,5% 0,11% 6px,17% 1px,23% 8px,29% 0,35% 5px,41% 1px,47% 9px,53% 0,59% 6px,65% 1px,71% 8px,77% 0,83% 6px,89% 1px,95% 8px,100% 2px,100% 100%,0 100%)}
+.band-red{background:#D7381A url(/apna/assets/paper_grain.png);background-blend-mode:multiply;color:#FFF8EC}
+.band-gold{background:#FFC93C url(/apna/assets/paper_grain.png);background-blend-mode:multiply}
+.band-leaf{background:#3E8B3A url(/apna/assets/paper_grain.png);background-blend-mode:multiply;color:#FFF8EC}
+.band-mint{background:#CFE8B8 url(/apna/assets/paper_grain.png);background-blend-mode:multiply}
+.band-ink{background:#17110E;color:#FFF8EC}
+.burst{position:absolute;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,210,90,.55) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 26s linear infinite;pointer-events:none}
+header.band-red h1,.band-red .ul,.band-ink .ul{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C30 3 70 2 118 5' stroke='%23FFD25A' stroke-width='3.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* ---------- v2: display type (3D extruded hand lettering) ---------- */
+.disp{font:700 40px/1 Kalam,cursive;color:#FFD25A;-webkit-text-stroke:1.6px #17110E;paint-order:stroke fill;text-shadow:1px 1px 0 #17110E,2px 2px 0 #17110E,3px 3px 0 #17110E,4px 4px 0 #17110E,5px 5px 0 #17110E,6px 7px 0 #17110E;transform:rotate(-3deg);display:inline-block;letter-spacing:.01em}
+.disp.red{color:#FF5A36}.disp.cream{color:#FFF8EC}.disp.leaf{color:#7CC86A}
+.disp.sm{font-size:30px;text-shadow:1px 1px 0 #17110E,2px 2px 0 #17110E,3px 3px 0 #17110E,4px 5px 0 #17110E}
+/* ---------- v2: motion ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes popin{0%{opacity:0;transform:scale(.4) rotate(-14deg)}60%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+.popin{animation:popin .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes slap{0%{opacity:0;transform:scale(1.6) rotate(-10deg)}70%{opacity:1;transform:scale(.96) rotate(-1deg)}100%{transform:rotate(-1deg)}}
+h2:not([style*="font-size:12px"]){animation:slap .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,.15s)}
+@keyframes floaty{50%{transform:translateY(-8px) rotate(1.5deg)}}
+.floaty{animation:floaty 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-7deg)}92%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.wiggle{animation:wiggle 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marq{display:flex;width:max-content;animation:marq 22s linear infinite}
+@keyframes typer{0%,22%{transform:translateY(0)}25%,47%{transform:translateY(-25%)}50%,72%{transform:translateY(-50%)}75%,97%{transform:translateY(-75%)}100%{transform:translateY(-75%)}}
+.typer{display:flex;flex-direction:column;animation:typer 10s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes shine{0%,70%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(340%) skewX(-20deg)}}
+.shine{position:relative;overflow:hidden}
+.shine::marker{content:none}
+.shine>i.gl{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes drawu{from{background-size:0 9px}to{background-size:100% 9px}}
+header h1,.ul{animation:drawu .9s .25s cubic-bezier(.6,0,.2,1) both}
+@keyframes ringdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.pring::after{animation:ringdraw .7s .4s ease-out both}
+@keyframes lid{0%,18%{transform:translate(0,0) rotate(0)}32%,70%{transform:translate(40px,-72px) rotate(24deg)}84%,100%{transform:translate(0,0) rotate(0)}}
+.lid{animation:lid 5.5s cubic-bezier(.6,-.2,.3,1.3) infinite;transform-origin:80% 90%}
+@keyframes reveal{0%,20%{transform:scale(.55);opacity:0}34%,70%{transform:scale(1);opacity:1}82%,100%{transform:scale(.55);opacity:0}}
+.reveal{animation:reveal 5.5s cubic-bezier(.3,1.4,.5,1) infinite}
+@keyframes car3{0%,27%{transform:translateX(0) scale(1);z-index:3;opacity:1;filter:none}33%,60%{transform:translateX(-150px) scale(.72);z-index:1;opacity:.85;filter:saturate(.7)}63%{transform:translateX(-190px) scale(.6);opacity:0}64%{transform:translateX(190px) scale(.6);opacity:0}66%,94%{transform:translateX(150px) scale(.72);z-index:1;opacity:.85;filter:saturate(.7)}100%{transform:translateX(0) scale(1);z-index:3;opacity:1}}
+.car3{animation:car3 9s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(90px) rotate(540deg);opacity:0}}
+.conf{position:absolute;width:6px;height:10px;border-radius:2px;animation:fall 2.6s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes cycle3{0%{opacity:0;transform:scale(.5) rotate(-20deg)}6%,30%{opacity:1;transform:scale(1) rotate(0)}36%,100%{opacity:0;transform:scale(1.15) translateY(-20px)}}
+.cyc{animation:cycle3 6s cubic-bezier(.3,1.4,.5,1) infinite;animation-delay:var(--d,0s)}
+@keyframes strip{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-50%)}100%{transform:translateY(0)}}
+.strip{display:flex;flex-direction:column;animation:strip 7s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes heat{50%{opacity:.55;transform:scale(1.06)}}
+.heat{animation:heat 1.8s ease-in-out infinite}
+a,button,label{transition:transform .14s cubic-bezier(.3,1.5,.5,1)}
+a:active,button:active{transform:translateY(2px) scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+<style>
+.seat input{position:absolute;opacity:0}
+.seat .ring{border:2.5px dashed rgba(31,26,23,.55);background:rgba(255,251,244,.18)}
+.seat input:checked+.ring{border:3px solid #D23F1C !important;background:rgba(210,63,28,.18) !important;box-shadow:0 0 0 4px rgba(255,251,244,.85) !important}
+.seat input:checked+.ring .tag{background:#D23F1C !important;color:#fff !important}
+.seat input:focus-visible+.ring{outline:2px solid #1A1512;outline-offset:3px}
+.pill input{position:absolute;opacity:0}.pill input:checked+span{background:#1A1512 !important;color:#fff !important;border-color:#1A1512 !important}
+</style>
+</helmet>
+<div class="grain" style="position:relative;width:390px;height:1460px;overflow:hidden;font-family:'Instrument Sans',sans-serif;color:#1A1512">
+
+<header class="band-red torn-b" style="position:relative;padding:54px 16px 30px;display:flex;align-items:center;gap:10px;overflow:hidden"><span class="burst" style="left:140px;top:-200px;width:460px;height:460px;opacity:.4"></span>
+  <a href="Home.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:14px;border:2px solid #17110E;background:#FFF8EC;box-shadow:2px 3px 0 #17110E;display:grid;place-items:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+  <div style="flex:1"><h1 style="margin:0;font:900 28px/1 Kalam;color:#FFF8EC;text-shadow:2px 2px 0 #17110E">Book a table</h1><p style="margin:3px 0 0;font-size:13px;color:#FFE2D2">The courtyard · open till 1 AM</p></div>
+</header>
+
+<main style="padding:18px 16px 0;display:flex;flex-direction:column;gap:18px">
+  <!-- date -->
+  <fieldset style="margin:0;padding:0;border:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none">
+    <legend style="position:absolute;width:1px;height:1px;overflow:hidden">Date</legend>
+    <label class="pill" style="position:relative;flex:none"><input type="radio" name="d" checked><span style="display:flex;flex-direction:column;align-items:center;width:56px;padding:8px 0;border-radius:16px;border:1.5px solid #DCC5A0;background:#FCF4E6"><span style="font-size:11px;font-weight:600">TODAY</span><b style="font:800 20px Kalam">8</b><span style="font-size:11px">Tue</span></span></label>
+    <label class="pill" style="position:relative;flex:none"><input type="radio" name="d"><span style="display:flex;flex-direction:column;align-items:center;width:56px;padding:8px 0;border-radius:16px;border:1.5px solid #DCC5A0;background:#FCF4E6"><span style="font-size:11px;font-weight:600">DEC</span><b style="font:800 20px Kalam">9</b><span style="font-size:11px">Wed</span></span></label>
+    <label class="pill" style="position:relative;flex:none"><input type="radio" name="d"><span style="display:flex;flex-direction:column;align-items:center;width:56px;padding:8px 0;border-radius:16px;border:1.5px solid #DCC5A0;background:#FCF4E6"><span style="font-size:11px;font-weight:600">DEC</span><b style="font:800 20px Kalam">10</b><span style="font-size:11px">Thu</span></span></label>
+    <label class="pill" style="position:relative;flex:none"><input type="radio" name="d"><span style="display:flex;flex-direction:column;align-items:center;width:56px;padding:8px 0;border-radius:16px;border:1.5px solid #DCC5A0;background:#FCF4E6"><span style="font-size:11px;font-weight:600">DEC</span><b style="font:800 20px Kalam">11</b><span style="font-size:11px">Fri</span></span></label>
+    <label class="pill" style="position:relative;flex:none"><input type="radio" name="d"><span style="display:flex;flex-direction:column;align-items:center;width:56px;padding:8px 0;border-radius:16px;border:1.5px solid #DCC5A0;background:#FCF4E6"><span style="font-size:11px;font-weight:600">DEC</span><b style="font:800 20px Kalam">12</b><span style="font-size:11px">Sat</span></span></label>
+    <label class="pill" style="position:relative;flex:none"><input type="radio" name="d"><span style="display:flex;flex-direction:column;align-items:center;width:56px;padding:8px 0;border-radius:16px;border:1.5px solid #DCC5A0;background:#FCF4E6"><span style="font-size:11px;font-weight:600">DEC</span><b style="font:800 20px Kalam">13</b><span style="font-size:11px">Sun</span></span></label>
+  </fieldset>
+
+  <!-- guests + time -->
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:18px;background:#FCF4E6;border:1.5px solid #DCC5A0">
+    <span><b style="font-size:15px">Guests</b><span style="display:block;font-size:12px;color:#6E6157">Kids welcome, high chairs on ask</span></span>
+    <div style="height:42px;border-radius:12px;border:1.5px solid #1A1512;display:flex;align-items:center"><button aria-label="Fewer guests" style="width:40px;height:40px;border:0;background:none;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><b style="width:22px;text-align:center;font:800 18px Kalam">4</b><button aria-label="More guests" style="width:40px;height:40px;border:0;background:none;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+  <fieldset style="margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+    <legend style="font:800 18px Kalam;margin-bottom:10px">Time</legend>
+    <label class="pill" style="position:relative"><input type="radio" name="t"><span style="display:grid;place-items:center;height:40px;border-radius:12px;border:1.5px solid #C2A06E;font-size:14px;font-weight:600">7:00</span></label>
+    <label class="pill" style="position:relative"><input type="radio" name="t"><span style="display:grid;place-items:center;height:40px;border-radius:12px;border:1.5px solid #C2A06E;font-size:14px;font-weight:600">7:30</span></label>
+    <label class="pill" style="position:relative"><input type="radio" name="t" checked><span style="display:grid;place-items:center;height:40px;border-radius:12px;border:1.5px solid #C2A06E;font-size:14px;font-weight:600">8:00</span></label>
+    <label style="position:relative"><span style="display:grid;place-items:center;height:40px;border-radius:12px;border:1.5px dashed #CFB287;font-size:14px;color:#9C8E82;text-decoration:line-through">8:30</span></label>
+  </fieldset>
+
+  <!-- floor plan -->
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:800 18px Kalam">Pick your spot</h2><span style="font:700 19px Caveat;color:#D23F1C">tap a charpai ↓</span></div>
+    <fieldset style="position:relative;margin:0;padding:0;border:0;width:358px;height:537px;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1.5px #1A1512">
+      <legend style="position:absolute;width:1px;height:1px;overflow:hidden">Tables in the courtyard</legend>
+      <img src="/apna/assets/floor.webp" alt="Top-down plan of the courtyard: kitchen and tandoor at the top, three charpais, three square tables and three round tables" style="position:absolute;inset:0;width:358px;height:537px">
+      <!-- row 1 charpais -->
+      <label class="seat" style="position:absolute;left:21.2%;top:32.9%;transform:translate(-50%,-50%)"><input type="radio" name="seat" aria-label="C1 charpai, booked" disabled><span class="ring" style="display:grid;place-items:center;width:86px;height:68px;border-radius:12px;background:rgba(31,26,23,.62);border:0"><span class="tag" style="padding:2px 8px;border-radius:6px;background:#1A1512;color:#F2C14E;font-size:11px;font-weight:700">C1 · Booked</span></span></label>
+      <label class="seat" style="position:absolute;left:50.3%;top:32.9%;transform:translate(-50%,-50%)"><input type="radio" name="seat" aria-label="C2 charpai by the tandoor" checked onChange="{{ pickC2 }}"><span class="ring" style="display:grid;place-items:center;width:86px;height:68px;border-radius:12px"><span class="tag" style="padding:2px 8px;border-radius:6px;background:#FCF4E6;font-size:11px;font-weight:800">C2</span></span></label>
+      <label class="seat" style="position:absolute;left:79.3%;top:32.9%;transform:translate(-50%,-50%)"><input type="radio" name="seat" aria-label="C3 charpai" onChange="{{ pickC3 }}"><span class="ring" style="display:grid;place-items:center;width:86px;height:68px;border-radius:12px"><span class="tag" style="padding:2px 8px;border-radius:6px;background:#FCF4E6;font-size:11px;font-weight:800">C3</span></span></label>
+      <!-- row 2 square -->
+      <label class="seat" style="position:absolute;left:21.2%;top:51.9%;transform:translate(-50%,-50%)"><input type="radio" name="seat" aria-label="T1 table for 4" onChange="{{ pickT1 }}"><span class="ring" style="display:grid;place-items:center;width:82px;height:82px;border-radius:14px"><span class="tag" style="padding:2px 8px;border-radius:6px;background:#FCF4E6;font-size:11px;font-weight:800">T1</span></span></label>
+      <label class="seat" style="position:absolute;left:50.3%;top:51.9%;transform:translate(-50%,-50%)"><input type="radio" name="seat" aria-label="T2 table, booked" disabled><span class="ring" style="display:grid;place-items:center;width:82px;height:82px;border-radius:14px;background:rgba(31,26,23,.62);border:0"><span class="tag" style="padding:2px 8px;border-radius:6px;background:#1A1512;color:#F2C14E;font-size:11px;font-weight:700">T2 · Booked</span></span></label>
+      <label class="seat" style="position:absolute;left:79.3%;top:51.9%;transform:translate(-50%,-50%)"><input type="radio" name="seat" aria-label="T3 table for 4" onChange="{{ pickT3 }}"><span class="ring" style="display:grid;place-items:center;width:82px;height:82px;border-radius:14px"><span class="tag" style="padding:2px 8px;border-radius:6px;background:#FCF4E6;font-size:11px;font-weight:800">T3</span></span></label>
+      <!-- row 3 round -->
+      <label class="seat" style="position:absolute;left:21%;top:73.4%;transform:translate(-50%,-50%)"><input type="radio" name="seat" aria-label="F1 family round table" onChange="{{ pickF1 }}"><span class="ring" style="display:grid;place-items:center;width:86px;height:86px;border-radius:50%"><span class="tag" style="padding:2px 8px;border-radius:6px;background:#FCF4E6;font-size:11px;font-weight:800">F1</span></span></label>
+      <label class="seat" style="position:absolute;left:50%;top:73.4%;transform:translate(-50%,-50%)"><input type="radio" name="seat" aria-label="F2 round table, booked" disabled><span class="ring" style="display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:rgba(31,26,23,.62);border:0"><span class="tag" style="padding:2px 8px;border-radius:6px;background:#1A1512;color:#F2C14E;font-size:11px;font-weight:700">Booked</span></span></label>
+      <label class="seat" style="position:absolute;left:79%;top:73.4%;transform:translate(-50%,-50%)"><input type="radio" name="seat" aria-label="F3 family round table" onChange="{{ pickF3 }}"><span class="ring" style="display:grid;place-items:center;width:86px;height:86px;border-radius:50%"><span class="tag" style="padding:2px 8px;border-radius:6px;background:#FCF4E6;font-size:11px;font-weight:800">F3</span></span></label>
+      <span style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:3px 10px;border-radius:8px;background:#FCF4E6;font-size:11px;font-weight:700;letter-spacing:.1em">ENTRANCE</span>
+    </fieldset>
+    <div style="display:flex;gap:16px;font-size:12px;color:#4A3F37"><span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:4px;border:2px dashed #6E6157"></span>Free</span><span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:4px;background:#4A3F37"></span>Booked</span><span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;border-radius:4px;border:2.5px solid #D23F1C;background:#FADBCB"></span>Your pick</span></div>
+  </section>
+
+  <!-- pick summary -->
+  <section style="padding:16px;border-radius:20px;background:#1A1512;color:#F1E2C8;display:flex;gap:14px;align-items:center">
+    <img src="/apna/assets/d_charpai.png" alt="" style="width:64px;filter:invert(1)">
+    <div><b style="font:800 18px Kalam;color:#fff">C2 · Charpai by the tandoor</b><p style="margin:3px 0 0;font-size:13px;color:#CDBFAE">Seats 4–5 · warm spot, close to the action</p></div>
+  </section>
+
+  <!-- occasion + preorder -->
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2 style="margin:0;font:800 18px Kalam">Something special?</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <label class="pill" style="position:relative"><input type="checkbox" checked><span style="display:block;padding:8px 12px;border-radius:999px;border:1.5px solid #C2A06E;font-size:13px;font-weight:600">Birthday · free gulab jamun cake</span></label>
+      <label class="pill" style="position:relative"><input type="checkbox"><span style="display:block;padding:8px 12px;border-radius:999px;border:1.5px solid #C2A06E;font-size:13px;font-weight:600">Anniversary</span></label>
+      <label class="pill" style="position:relative"><input type="checkbox"><span style="display:block;padding:8px 12px;border-radius:999px;border:1.5px solid #C2A06E;font-size:13px;font-weight:600">Date night</span></label>
+    </div>
+    <label style="display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:#DDEBD3;margin-top:4px"><input type="checkbox" checked style="width:22px;height:22px;accent-color:#3F7A3A"><span><b style="font-size:15px;color:#2F4F2B">Pre-order the food</b><span style="display:block;font-size:13px;color:#2F4F2B">Choose now, it’s on the table 5 min after you sit</span></span></label>
+  </section>
+  <p style="margin:0;font-size:12px;line-height:1.5;color:#6E6157">No deposit. Free to cancel up to 2 hours before. We hold your table for 15 minutes after the slot.</p>
+</main>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 16px 30px;background:#FCF4E6;border-top:1.5px solid #DCC5A0">
+  <a href="Booking.dc.html" style="height:56px;border-radius:14px;background:#D23F1C;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;box-shadow:0 3px 0 #9A2A10">Reserve for 4 · Tue 8:00 PM <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1460}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sel: 'C2' }; }
+renderVals() {
+  const info = { C2: ['C2 · Charpai by the tandoor', '4–5'], C3: ['C3 · Charpai under the neem', '4–5'], T1: ['T1 · Table for four', '4'], T3: ['T3 · Corner table', '4'], F1: ['F1 · Family round table', '4–6'], F3: ['F3 · Round table by the plants', '4–6'] };
+  const pick = (id) => () => this.setState({ sel: id });
+  const cur = info[this.state.sel];
+  return { selName: cur[0], seats: cur[1], pickC2: pick('C2'), pickC3: pick('C3'), pickT1: pick('T1'), pickT3: pick('T3'), pickF1: pick('F1'), pickF3: pick('F3') };
+}
+}
+</script>
+</body>
+</html>

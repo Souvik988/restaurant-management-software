@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verify OTP</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Sans:wght@400..700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+.grain{background-color:#F1E2C8;background-image:url(/apna/assets/paper_grain.png)}
+.stk{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 8px rgba(70,40,15,.25))}
+.hl{background:linear-gradient(transparent 55%,#F2C14E 55%,#F2C14E 90%,transparent 90%)}
+.tape{background:rgba(242,193,78,.92);clip-path:polygon(2% 0,98% 6%,100% 50%,97% 100%,3% 94%,0 50%)}
+.ticket{background:radial-gradient(circle at 0 50%,#F1E2C8 11px,transparent 12px),radial-gradient(circle at 100% 50%,#F1E2C8 11px,transparent 12px),#FCF4E6}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:.85}100%{transform:translateY(-14px);opacity:0}}
+.steam{animation:steam 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,122,58,.5)}100%{box-shadow:0 0 0 10px rgba(63,122,58,0)}}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.hs{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 20px 8px}
+h1,h2,h3{font-family:Kalam,cursive;font-weight:700;letter-spacing:0 !important}
+h2:not([style*="font-size:12px"]){width:fit-content;max-width:calc(100% - 12px);padding:2px 12px 0;margin-left:-4px;background:#F2C14E;color:#1A1512;clip-path:polygon(1% 4%,99% 0,100% 52%,98.5% 100%,0 96%,1.5% 50%);transform:rotate(-1deg);line-height:1.25 !important}
+h2[style*="font-size:12px"]{font-family:'Instrument Sans',sans-serif !important}
+.ul,header h1{padding-bottom:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C30 3 70 2 118 5' stroke='%23D23F1C' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100%/100% 9px;max-width:fit-content}
+.pring{position:relative;display:inline-block}
+.pring::before{content:"";position:absolute;right:-26px;top:-2px;transform:rotate(60deg);width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg stroke='%23D23F1C' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M3 9l4 2M8 3l2 5M15 2l-2 6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+.pring::after{content:"";position:absolute;inset:-5px -9px;border:2px solid #D23F1C;border-radius:50%;transform:rotate(-5deg);pointer-events:none}
+[style*="box-shadow:0 3px 0 #9A2A10"]{position:relative}
+[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::before,[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::after{content:"";position:absolute;top:50%;width:12px;height:20px;margin-top:-10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 22'%3E%3Cg stroke='%23fff' stroke-width='2.2' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M2 4l6 3M1 11h8M2 18l6-3'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::before{left:10px}
+[style*="box-shadow:0 3px 0 #9A2A10"][style*="height:5"]::after{right:10px;transform:scaleX(-1)}
+/* ---------- v2: depth ---------- */
+[style*="border:1.5px solid #DCC5A0"]{border:2px solid #17110E!important;box-shadow:3px 4px 0 #17110E}[style*="border:1.5px dashed #C2A06E"]{border:2px dashed #17110E!important;box-shadow:3px 4px 0 #D9B98A}[style*="border:1.5px solid #C2A06E"],[style*="border:1.5px solid #1A1512"]{border:2px solid #17110E!important;box-shadow:2px 3px 0 #17110E}[style*="box-shadow:0 3px 0 #9A2A10"]{border:2px solid #17110E!important;box-shadow:3px 4px 0 #17110E!important}[style*="box-shadow:0 3px 0 #D23F1C"]{border:2px solid #17110E!important;box-shadow:2px 3px 0 #17110E!important}[style*="border:2px solid #D23F1C"]{box-shadow:2px 3px 0 #17110E}[style*="background:#1A1512"][style*="border-radius"]{box-shadow:3px 4px 0 #D7381A}
+.lift{box-shadow:0 5px 0 -1px #D9B98A,0 18px 30px -14px rgba(90,40,8,.5)}
+.inkcard{border:2px solid #17110E !important;box-shadow:4px 5px 0 #17110E !important}
+.torn-b{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97% 100%,93% calc(100% - 7px),88% calc(100% - 1px),83% calc(100% - 8px),77% 100%,72% calc(100% - 6px),66% calc(100% - 1px),60% calc(100% - 9px),54% 100%,48% calc(100% - 6px),42% calc(100% - 2px),36% calc(100% - 9px),30% 100%,24% calc(100% - 5px),18% calc(100% - 1px),12% calc(100% - 8px),6% 100%,0 calc(100% - 6px))}
+.torn-t{clip-path:polygon(0 8px,5% 0,11% 6px,17% 1px,23% 8px,29% 0,35% 5px,41% 1px,47% 9px,53% 0,59% 6px,65% 1px,71% 8px,77% 0,83% 6px,89% 1px,95% 8px,100% 2px,100% 100%,0 100%)}
+.band-red{background:#D7381A url(/apna/assets/paper_grain.png);background-blend-mode:multiply;color:#FFF8EC}
+.band-gold{background:#FFC93C url(/apna/assets/paper_grain.png);background-blend-mode:multiply}
+.band-leaf{background:#3E8B3A url(/apna/assets/paper_grain.png);background-blend-mode:multiply;color:#FFF8EC}
+.band-mint{background:#CFE8B8 url(/apna/assets/paper_grain.png);background-blend-mode:multiply}
+.band-ink{background:#17110E;color:#FFF8EC}
+.burst{position:absolute;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,210,90,.55) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 26s linear infinite;pointer-events:none}
+header.band-red h1,.band-red .ul,.band-ink .ul{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C30 3 70 2 118 5' stroke='%23FFD25A' stroke-width='3.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* ---------- v2: display type (3D extruded hand lettering) ---------- */
+.disp{font:700 40px/1 Kalam,cursive;color:#FFD25A;-webkit-text-stroke:1.6px #17110E;paint-order:stroke fill;text-shadow:1px 1px 0 #17110E,2px 2px 0 #17110E,3px 3px 0 #17110E,4px 4px 0 #17110E,5px 5px 0 #17110E,6px 7px 0 #17110E;transform:rotate(-3deg);display:inline-block;letter-spacing:.01em}
+.disp.red{color:#FF5A36}.disp.cream{color:#FFF8EC}.disp.leaf{color:#7CC86A}
+.disp.sm{font-size:30px;text-shadow:1px 1px 0 #17110E,2px 2px 0 #17110E,3px 3px 0 #17110E,4px 5px 0 #17110E}
+/* ---------- v2: motion ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes popin{0%{opacity:0;transform:scale(.4) rotate(-14deg)}60%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+.popin{animation:popin .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes slap{0%{opacity:0;transform:scale(1.6) rotate(-10deg)}70%{opacity:1;transform:scale(.96) rotate(-1deg)}100%{transform:rotate(-1deg)}}
+h2:not([style*="font-size:12px"]){animation:slap .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,.15s)}
+@keyframes floaty{50%{transform:translateY(-8px) rotate(1.5deg)}}
+.floaty{animation:floaty 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes wiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-7deg)}92%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.wiggle{animation:wiggle 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marq{display:flex;width:max-content;animation:marq 22s linear infinite}
+@keyframes typer{0%,22%{transform:translateY(0)}25%,47%{transform:translateY(-25%)}50%,72%{transform:translateY(-50%)}75%,97%{transform:translateY(-75%)}100%{transform:translateY(-75%)}}
+.typer{display:flex;flex-direction:column;animation:typer 10s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes shine{0%,70%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(340%) skewX(-20deg)}}
+.shine{position:relative;overflow:hidden}
+.shine::marker{content:none}
+.shine>i.gl{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes drawu{from{background-size:0 9px}to{background-size:100% 9px}}
+header h1,.ul{animation:drawu .9s .25s cubic-bezier(.6,0,.2,1) both}
+@keyframes ringdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.pring::after{animation:ringdraw .7s .4s ease-out both}
+@keyframes lid{0%,18%{transform:translate(0,0) rotate(0)}32%,70%{transform:translate(40px,-72px) rotate(24deg)}84%,100%{transform:translate(0,0) rotate(0)}}
+.lid{animation:lid 5.5s cubic-bezier(.6,-.2,.3,1.3) infinite;transform-origin:80% 90%}
+@keyframes reveal{0%,20%{transform:scale(.55);opacity:0}34%,70%{transform:scale(1);opacity:1}82%,100%{transform:scale(.55);opacity:0}}
+.reveal{animation:reveal 5.5s cubic-bezier(.3,1.4,.5,1) infinite}
+@keyframes car3{0%,27%{transform:translateX(0) scale(1);z-index:3;opacity:1;filter:none}33%,60%{transform:translateX(-150px) scale(.72);z-index:1;opacity:.85;filter:saturate(.7)}63%{transform:translateX(-190px) scale(.6);opacity:0}64%{transform:translateX(190px) scale(.6);opacity:0}66%,94%{transform:translateX(150px) scale(.72);z-index:1;opacity:.85;filter:saturate(.7)}100%{transform:translateX(0) scale(1);z-index:3;opacity:1}}
+.car3{animation:car3 9s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(90px) rotate(540deg);opacity:0}}
+.conf{position:absolute;width:6px;height:10px;border-radius:2px;animation:fall 2.6s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes cycle3{0%{opacity:0;transform:scale(.5) rotate(-20deg)}6%,30%{opacity:1;transform:scale(1) rotate(0)}36%,100%{opacity:0;transform:scale(1.15) translateY(-20px)}}
+.cyc{animation:cycle3 6s cubic-bezier(.3,1.4,.5,1) infinite;animation-delay:var(--d,0s)}
+@keyframes strip{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(-50%)}100%{transform:translateY(0)}}
+.strip{display:flex;flex-direction:column;animation:strip 7s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes heat{50%{opacity:.55;transform:scale(1.06)}}
+.heat{animation:heat 1.8s ease-in-out infinite}
+a,button,label{transition:transform .14s cubic-bezier(.3,1.5,.5,1)}
+a:active,button:active{transform:translateY(2px) scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div class="grain" style="position:relative;width:390px;height:844px;overflow:hidden;font-family:'Instrument Sans',sans-serif;color:#1A1512">
+  <header style="padding:54px 16px 0"><a href="Login.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:14px;border:1.5px solid #DCC5A0;background:#FCF4E6;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></header>
+  <main style="padding:24px 24px 0;display:flex;flex-direction:column;gap:22px">
+    <div>
+      <h1 style="margin:0;font:900 32px/1.05 Kalam">Enter the code</h1>
+      <p style="margin:8px 0 0;font-size:15px;line-height:1.5;color:#4A3F37">Sent to <b style="color:#1A1512">+91 98765 43210</b> · <a href="Login.dc.html" style="font-weight:700;color:#D23F1C">Edit</a></p>
+    </div>
+    <fieldset style="margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+      <legend style="position:absolute;width:1px;height:1px;overflow:hidden">One-time password</legend>
+      <input aria-label="Digit 1" value="4" maxlength="1" style="height:60px;border-radius:14px;border:1.5px solid #1A1512;background:#FCF4E6;text-align:center;font:800 24px Kalam;color:#1A1512;box-shadow:0 3px 0 #1A1512;width:100%;box-sizing:border-box">
+      <input aria-label="Digit 2" value="8" maxlength="1" style="height:60px;border-radius:14px;border:1.5px solid #1A1512;background:#FCF4E6;text-align:center;font:800 24px Kalam;color:#1A1512;box-shadow:0 3px 0 #1A1512;width:100%;box-sizing:border-box">
+      <input aria-label="Digit 3" value="2" maxlength="1" style="height:60px;border-radius:14px;border:1.5px solid #1A1512;background:#FCF4E6;text-align:center;font:800 24px Kalam;color:#1A1512;box-shadow:0 3px 0 #1A1512;width:100%;box-sizing:border-box">
+      <input aria-label="Digit 4" value="" maxlength="1" style="height:60px;border-radius:14px;border:2px solid #D23F1C;background:#FCF4E6;text-align:center;font:800 24px Kalam;color:#1A1512;box-shadow:0 3px 0 #D23F1C;width:100%;box-sizing:border-box">
+      <input aria-label="Digit 5" value="" maxlength="1" style="height:60px;border-radius:14px;border:1.5px solid #DCC5A0;background:#FCF4E6;text-align:center;font:800 24px Kalam;width:100%;box-sizing:border-box">
+      <input aria-label="Digit 6" value="" maxlength="1" style="height:60px;border-radius:14px;border:1.5px solid #DCC5A0;background:#FCF4E6;text-align:center;font:800 24px Kalam;width:100%;box-sizing:border-box">
+    </fieldset>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">
+      <span style="display:flex;gap:8px;align-items:center;color:#3F7A3A;font-weight:600"><span class="pulse" style="width:8px;height:8px;border-radius:50%;background:#3F7A3A"></span>Reading SMS automatically</span>
+      <span style="color:#6E6157">Resend in <b style="color:#1A1512">0:24</b></span>
+    </div>
+    <a href="Location.dc.html" style="height:56px;border-radius:16px;background:#D23F1C;color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;box-shadow:0 3px 0 #9A2A10">Verify &amp; continue</a>
+    <button style="height:48px;border-radius:14px;border:1.5px solid #DCC5A0;background:transparent;font:600 14px 'Instrument Sans';color:#1A1512;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Get the code on a call instead</button>
+  </main>
+  <div style="position:absolute;left:0;right:0;bottom:40px;display:flex;flex-direction:column;align-items:center">
+    <img class="bob" src="/apna/assets/chotu_map.webp" alt="Chotu checking a map" style="width:120px">
+    <p style="margin:4px 0 0;font:700 21px Caveat;color:#4A3F37">bas ek second…</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
