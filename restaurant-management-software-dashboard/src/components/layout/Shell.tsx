@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { Bell, ChevronDown, ChevronsLeft, Command, Moon, Plus, Search, Sun, Wifi, CornerDownLeft, Check, LogOut, Zap, Sparkles, CircleHelp } from 'lucide-react'
+import { ArrowLeft, Bell, ChevronDown, ChevronsLeft, Command, Moon, Plus, Search, Sun, Wifi, CornerDownLeft, Check, LogOut, Zap, Sparkles, CircleHelp } from 'lucide-react'
 import Copilot from '@/components/Copilot'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import { nav, flatNav } from '@/nav'
@@ -43,16 +43,18 @@ export default function Shell() {
   useEffect(() => { localStorage.setItem('nav', collapsed ? 'c' : 'o') }, [collapsed])
   useEffect(() => {
     const h = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((p) => !p) }
+      if (e.key === 'Escape' && immersive && !document.querySelector('.fixed.inset-0.z-50')) { navTo('/') }
       if (e.key === 'F2') { e.preventDefault(); navTo('/pos') }
       if ((e.ctrlKey || e.metaKey) && e.key === 'j') { e.preventDefault(); setAsk((a) => !a) } }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [])
+  }, [immersive])
 
   return (
     <div className="flex h-full">
       <Sidebar collapsed={collapsed || immersive} onToggle={() => setCollapsed((c) => !c)} />
       <div className="flex-1 min-w-0 flex flex-col">
+        {immersive && <div className="flex items-center gap-3 px-4 h-11 border-b border-line bg-surface shrink-0"><button onClick={() => navTo('/')} className="btn btn-outline h-8 px-3 text-[13px]"><ArrowLeft size={15} />Back to dashboard</button><span className="text-[12px] text-faint">Press Esc to leave</span></div>}
         <Topbar onSearch={() => setPalette(true)} onAsk={() => setAsk(true)} />
         <main className={cn('flex-1 min-h-0 overflow-y-auto', !immersive && 'px-6 lg:px-8 py-7')}>
           <div key={loc.pathname + '|' + liveKey} className={cn(!immersive && 'max-w-[1500px] mx-auto animate-rise', immersive && 'h-full')}>

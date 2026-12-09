@@ -27,6 +27,8 @@ export default function POS() {
   ])
   const [cust, setCust] = useState<typeof customers[number] | null>(live() ? null : customers[3])
   const [modFor, setModFor] = useState<MenuItem | null>(null)
+  const [picked, setPicked] = useState<Record<string, string>>({})
+  const openMods = (m: MenuItem) => { const d: Record<string, string> = {}; modifiers.slice(0, 3).forEach((g) => { d[g.group] = g.options[Math.min(1, g.options.length - 1)] }); setPicked(d); setModFor(m) }
   const [pay, setPay] = useState(false)
   const [disc, setDisc] = useState(0)
   const [pickTable, setPickTable] = useState(false)
@@ -91,7 +93,7 @@ export default function POS() {
         <div className="flex-1 overflow-y-auto p-4">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3">
             {items.map((m) => (
-              <button key={m.id} onClick={() => (['Mains', 'Tandoor'].includes(m.cat) && m.available ? setModFor(m) : add(m))}
+              <button key={m.id} onClick={() => (['Mains', 'Tandoor'].includes(m.cat) && m.available ? openMods(m) : add(m))}
                 className={cn('card p-3 text-left transition hover:shadow-lift hover:-translate-y-1 active:scale-[.96] relative group animate-popin', !m.available && 'opacity-50 grayscale')}>
                 <div className="flex items-start gap-3">
                   {stickerOf(m) ? <img src={stickerOf(m)!} alt="" className="w-12 h-12 object-contain stk transition group-hover:scale-110 group-hover:-rotate-6" /> : <DishTile id={m.id} name={m.name} hue={m.hue} size={42} />}
@@ -182,11 +184,11 @@ export default function POS() {
       </aside>
 
       <Modal open={!!modFor} onClose={() => setModFor(null)} title={modFor?.name ?? ''} width={480}
-        footer={<><button className="btn btn-ghost" onClick={() => { add(modFor!); setModFor(null) }}>Skip</button><button className="btn btn-primary" onClick={() => { add(modFor!, ['Medium', 'Full']); setModFor(null) }}><Check size={15} />Add to order</button></>}>
+        footer={<><button className="btn btn-ghost" onClick={() => { add(modFor!); setModFor(null) }}>Skip</button><button className="btn btn-primary" onClick={() => { add(modFor!, modifiers.slice(0, 3).map((g) => picked[g.group]).filter(Boolean)); setModFor(null) }}><Check size={15} />Add to order</button></>}>
         {modifiers.slice(0, 3).map((g) => (
           <div key={g.group} className="mb-4">
             <div className="flex items-center gap-2 mb-2 text-[13px] font-medium">{g.group}{g.required && <Badge tone="red">Required</Badge>}<span className="text-faint text-[11.5px]">{g.type} choice</span></div>
-            <div className="flex flex-wrap gap-2">{g.options.map((o, i) => <button key={o} className={cn('h-9 px-3 rounded-lg border text-[13px]', i === 1 ? 'border-brand-500 bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-100' : 'border-line')}>{o}</button>)}</div>
+            <div className="flex flex-wrap gap-2">{g.options.map((o, i) => <button type="button" key={o} onClick={() => setPicked((p) => ({ ...p, [g.group]: o }))} className={cn('h-9 px-3 rounded-lg border text-[13px] cursor-pointer', picked[g.group] === o ? 'border-brand-500 bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-100' : 'border-line')}>{o}</button>)}</div>
           </div>
         ))}
       </Modal>
