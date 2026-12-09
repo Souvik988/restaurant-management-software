@@ -16,7 +16,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null)
   const [outlets, setOutlets] = useState<LiveOutlet[]>([])
   const [outletId, setOutletIdState] = useState<string | null>(localStorage.getItem('rms.outlet'))
-  const [demo, setDemo] = useState(false)
+  // No backend configured (static preview deploy): open straight into demo data
+  const [demo, setDemo] = useState(!import.meta.env.DEV && !import.meta.env.VITE_API_URL)
 
   const boot = useCallback(async () => {
     setStatus('checking')
